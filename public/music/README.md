@@ -1,8 +1,8 @@
-# Music
+# Музыка
 
-Put your own audio files here while developing locally.
+Во время локальной разработки кладите сюда свои аудиофайлы.
 
-Supported extensions:
+Поддерживаемые расширения:
 
 - `.mp3`
 - `.ogg`
@@ -11,4 +11,4 @@ Supported extensions:
 - `.flac`
 - `.opus`
 
-The Vite plugin `hanosuko:music-manifest` scans this folder and automatically generates `manifest.json` during dev server startup and `npm run build`.
+Vite-плагин `hanosuko:music-manifest` сканирует эту папку и автоматически генерирует `manifest.json` при запуске dev-сервера и при `npm run build`.

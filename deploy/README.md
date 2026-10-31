@@ -1,13 +1,13 @@
-# VPS Deploy Example
+# Пример деплоя на VPS
 
-This folder contains example files for deploying the site to a fresh Ubuntu/Debian VPS with:
+В этой папке лежат примеры файлов для деплоя сайта на чистый VPS с Ubuntu/Debian, где:
 
-- Nginx as the public web server
-- Node.js running the optional API
-- systemd keeping the API alive
-- SQLite storing view counts
+- Nginx — публичный веб-сервер
+- Node.js запускает необязательный API
+- systemd следит, чтобы API не падал
+- SQLite хранит счётчик просмотров
 
-Replace every placeholder value before using these commands:
+Перед тем как выполнять эти команды, замените все значения-заглушки:
 
 - `example.com`
 - `www.example.com`
@@ -16,9 +16,9 @@ Replace every placeholder value before using these commands:
 - `/var/lib/link-profile`
 - `RANDOM_SECRET`
 
-## 1. Create A Deploy User
+## 1. Пользователь для деплоя
 
-Run on the VPS as `root`:
+Выполните на VPS от `root`:
 
 ```bash
 adduser --gecos "" --disabled-password deploy
@@ -31,14 +31,14 @@ chmod 600 /home/deploy/.ssh/authorized_keys
 chown -R deploy:deploy /home/deploy/.ssh
 ```
 
-Allow restarting only this service without a password:
+Разрешите перезапускать без пароля только этот сервис:
 
 ```bash
 echo 'deploy ALL=(root) NOPASSWD: /bin/systemctl restart link-profile-api' > /etc/sudoers.d/link-profile
 chmod 440 /etc/sudoers.d/link-profile
 ```
 
-## 2. Install Packages
+## 2. Установка пакетов
 
 ```bash
 apt update
@@ -47,7 +47,7 @@ curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
 apt install -y nodejs
 ```
 
-## 3. Prepare Directories
+## 3. Папки
 
 ```bash
 mkdir -p /var/www/link-profile/dist /var/www/link-profile/server
@@ -57,9 +57,9 @@ mkdir -p /var/lib/link-profile
 chown -R deploy:deploy /var/lib/link-profile
 ```
 
-## 4. Backend Env
+## 4. Переменные окружения бэкенда
 
-Create `/var/www/link-profile/server/.env`:
+Создайте `/var/www/link-profile/server/.env`:
 
 ```bash
 sudo -u deploy tee /var/www/link-profile/server/.env >/dev/null <<EOF
@@ -74,7 +74,7 @@ chmod 600 /var/www/link-profile/server/.env
 chown deploy:deploy /var/www/link-profile/server/.env
 ```
 
-Generate a salt:
+Сгенерируйте соль:
 
 ```bash
 openssl rand -hex 32
@@ -82,9 +82,9 @@ openssl rand -hex 32
 
 ## 5. systemd
 
-Copy `deploy/systemd/link-profile-api.service` to your server and adapt paths/service names if needed.
+Скопируйте `deploy/systemd/link-profile-api.service` на сервер и при необходимости поправьте пути и имя сервиса.
 
-Example:
+Например:
 
 ```bash
 cp deploy/systemd/link-profile-api.service /etc/systemd/system/link-profile-api.service
@@ -94,22 +94,22 @@ systemctl enable link-profile-api
 
 ## 6. Nginx
 
-Copy and edit `deploy/nginx/link-profile.conf`.
+Скопируйте и отредактируйте `deploy/nginx/link-profile.conf`.
 
-At minimum, change:
+Как минимум поменяйте:
 
 - `server_name`
 - `root`
-- certificate paths if you manage TLS manually
+- пути к сертификатам, если управляете TLS вручную
 
-Then:
+Затем:
 
 ```bash
 nginx -t
 systemctl reload nginx
 ```
 
-## 7. Deploy From Your Machine
+## 7. Деплой со своего компьютера
 
 ```bash
 REMOTE_HOST=example.com \
@@ -119,13 +119,13 @@ SERVICE_NAME=link-profile-api \
 ./deploy.sh
 ```
 
-Start the API the first time:
+Первый запуск API:
 
 ```bash
 systemctl start link-profile-api
 ```
 
-Smoke tests:
+Быстрая проверка:
 
 ```bash
 curl -i https://example.com/api/health

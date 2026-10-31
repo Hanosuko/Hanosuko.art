@@ -1,37 +1,37 @@
 # Hanosuko.art
 
-Personal link-in-bio site built with Vue 3, TypeScript, Vite, Tailwind CSS, and a small optional Node API.
+Личный сайт-визитка со ссылками на Vue 3, TypeScript, Vite и Tailwind CSS с небольшим необязательным API на Node.
 
-The page is a responsive bento layout: a Discord-style profile with live status, Minecraft tiers from [MyTiers](https://mytiers.ru) and [CISTiers](https://cistiers.com), a Minecraft server status tile, music, photos, and setup. Everything is configured in two small config files.
+Страница — адаптивная бенто-сетка: профиль в стиле Discord с живым статусом, тиры в Minecraft с [MyTiers](https://mytiers.ru) и [CISTiers](https://cistiers.com), плитка со статусом Minecraft-сервера, музыка, фото и сетап. Всё настраивается в двух небольших конфигах.
 
-## Features
+## Возможности
 
-- Bento layout: two independent columns of tiles with their own heights on desktop and tablet, one column on phones
-- Discord profile card: banner, avatar decoration, profile effect, badges with Discord-style hover cards, server tag, live status, custom status, activities and Spotify, connections with TikTok stats
-- Animated icons ([morphicons](https://www.morphicons.com)): play/pause, mute, copy IP, hover effects
-- Tiers card with MyTiers / CISTiers tabs, each styled like its own site, with its font and hover tooltips; kit icons and logos are stored in the project
-- Minecraft server status as a small in-game «Multiplayer» screen: the server row with MOTD and live online count in the game font, selection on click, the «Play» arrow, tooltip on the ping icon, game-style buttons
-- Link preview (Open Graph) image generated at build time from the config
-- Music player with an auto-generated `public/music/manifest.json`
-- Photo bento for up to 6 photos and a PC setup tile
-- Mobile-first details: safe-area insets, touch-friendly controls, no sticky hover effects
-- Optional backend for the view counter and the CISTiers proxy
+- Бенто-сетка: на компьютере и планшете две независимые колонки плиток, у каждой своя высота; на телефоне одна колонка
+- Карточка профиля Discord: баннер, украшение аватара, эффект профиля, значки с всплывающими карточками как в Discord, тег сервера, живой статус, пользовательский статус, активности и Spotify, подключения со статистикой TikTok
+- Анимированные иконки ([morphicons](https://www.morphicons.com)): play/pause, mute, копирование IP, эффекты при наведении
+- Карточка тиров с вкладками MyTiers / CISTiers: каждая оформлена как свой сайт, со своим шрифтом и подсказками при наведении; иконки китов и логотипы хранятся в проекте
+- Статус Minecraft-сервера в виде маленького игрового экрана «Сетевая игра»: строка сервера с MOTD и живым онлайном игровым шрифтом, выделение по клику, стрелка «Играть», подсказка на иконке пинга, кнопки как в игре
+- Картинка для превью ссылки (Open Graph) генерируется из конфига при сборке
+- Музыкальный плеер с автоматически генерируемым `public/music/manifest.json`
+- Бенто до 6 фото и плитка с сетапом ПК
+- Мелочи для телефона: отступы под safe area, удобные для пальца элементы, эффекты наведения не залипают
+- Необязательный бэкенд для счётчика просмотров и прокси CISTiers
 
-## Requirements
+## Требования
 
 - Node.js 18+
 - npm
 
-## Development
+## Разработка
 
 ```bash
 npm install
 npm run dev
 ```
 
-The dev server starts at `http://localhost:5173`. In dev the CISTiers proxy is served by Vite itself, so the whole page works without starting `server/` (only the view counter needs it).
+Dev-сервер запускается на `http://localhost:5173`. В режиме разработки прокси CISTiers обслуживает сам Vite, так что вся страница работает без запуска `server/` (он нужен только счётчику просмотров).
 
-Useful commands:
+Полезные команды:
 
 ```bash
 npm run type-check
@@ -39,70 +39,70 @@ npm run build
 npm run preview
 ```
 
-## Customization
+## Настройка
 
-Two config files:
+Два конфига:
 
-- `src/config/identity.ts` — nickname, fallback avatar, "About me" text, site URL. It is separate because the build reads it too: the link preview image and meta tags are generated from it.
-- `src/config/profile.ts` — everything else:
-  - Discord user ID, profile theme, name style, badges, connections, profile effect
-  - site colors and background
-  - extra social links (added after the Discord connections) and custom links
-  - enabled tiles (`features`)
-  - MyTiers username and kit colors, CISTiers username
-  - Minecraft server address (copied by the IP button) and logo
-  - partner pills
-  - setup photo and specs, photo gallery
+- `src/config/identity.ts` — ник, запасной аватар, текст «Обо мне», адрес сайта. Он вынесен отдельно, потому что его читает и сборка: из него генерируются картинка превью ссылки и мета-теги.
+- `src/config/profile.ts` — всё остальное:
+  - ID пользователя Discord, тема профиля, стиль имени, значки, подключения, эффект профиля
+  - цвета и фон сайта
+  - дополнительные соцсети (добавляются после подключений Discord) и свои ссылки
+  - включённые плитки (`features`)
+  - ник на MyTiers и цвета китов, ник на CISTiers
+  - адрес Minecraft-сервера (его копирует кнопка IP) и логотип
+  - плашки партнёров
+  - фото и характеристики сетапа, фотогалерея
 
-## Layout
+## Раскладка
 
-The layout is defined in `src/App.vue`. It has two rows, each with two groups of tiles: Discord and the music player | tiers, partner pills and the server on top; photos | setup at the bottom. Inside a group every tile keeps its natural height, so tiles of different sizes sit next to each other.
+Раскладка задаётся в `src/App.vue`. В ней два ряда, в каждом по две группы плиток: сверху Discord и музыкальный плеер | тиры, плашки партнёров и сервер; снизу фото | сетап. Внутри группы каждая плитка сохраняет свою естественную высоту, поэтому плитки разного размера стоят рядом.
 
 ```text
-desktop and tablet (≥768px)              phone
+компьютер и планшет (≥768px)             телефон
 ┌──────────────┬──────────────┐          ┌──────────┐
-│              │    tiers     │          │ Discord  │
-│   Discord    │              │          │ tiers    │
-│   profile    ├───────┬──────┤          │ pills    │
-│              │cisprac│mytier│          │ music    │
-├──────────────┼───────┴──────┤          │ server   │
-│    music     │    server    │          │ photos   │
-├──────────────┼──────────────┤          │ setup    │
-│    photos    │    setup     │          └──────────┘
+│              │    тиры      │          │ Discord  │
+│   профиль    │              │          │ тиры     │
+│   Discord    ├───────┬──────┤          │ плашки   │
+│              │cisprac│mytier│          │ музыка   │
+├──────────────┼───────┴──────┤          │ сервер   │
+│    музыка    │    сервер    │          │ фото     │
+├──────────────┼──────────────┤          │ сетап    │
+│     фото     │    сетап     │          └──────────┘
 └──────────────┴──────────────┘
 ```
 
-The edges line up because the last tile of each group grows to match the other group in its row: the server tile stretches down to the bottom of the music player, so the photos and the setup start on one line, and the photo collage grows to the bottom of the setup.
+Края совпадают, потому что последняя плитка каждой группы растягивается под соседнюю группу в своём ряду: плитка сервера тянется вниз до низа музыкального плеера, поэтому фото и сетап начинаются на одной линии, а коллаж фото растёт до низа сетапа.
 
-On phones the groups turn into one stream (`display: contents`), and the order is set with Tailwind `order-*` classes on each tile. To add a new block, create a component whose root is a card (for example `class="glass-card"`), put it into a group above its last tile (the last one is the one that stretches), and give it an `order-*` class for its place in the phone stream, renumbering the others if needed:
+На телефоне группы превращаются в один поток (`display: contents`), а порядок задаётся классами Tailwind `order-*` на каждой плитке. Чтобы добавить новый блок, создайте компонент, корень которого — карточка (например, `class="glass-card"`), поставьте его в группу над её последней плиткой (растягивается именно последняя) и дайте ему класс `order-*` для его места в потоке на телефоне, при необходимости перенумеровав остальные:
 
 ```vue
 <MyBlock class="order-5" />
 ```
 
-Every tile is a CSS container (`container-type: inline-size`), so components adapt to the width of their own cell with `@container` queries instead of viewport media queries. The same component looks right in a desktop column and in a narrow phone column.
+Каждая плитка — CSS-контейнер (`container-type: inline-size`), поэтому компоненты подстраиваются под ширину своей ячейки через запросы `@container`, а не через медиазапросы по ширине экрана. Один и тот же компонент правильно выглядит и в колонке на компьютере, и в узкой колонке на телефоне.
 
-## Discord Profile
+## Профиль Discord
 
-The profile card is built from the Discord user ID (`profile.discord.userId`) and public APIs. japi.rest and Lanyard are called through our backend first (`GET /api/discord/user?id=` and `/api/discord/presence?id=`, `server/discord.js`, cached for 10 minutes and 10 seconds), because without a VPN the browser may not reach them from Russia; if the backend doesn't answer, the browser calls them directly. Live updates come from the Lanyard WebSocket; if it doesn't open within 10 seconds, the status is polled through the backend every 30 seconds instead. The backend proxies only one user ID (`DISCORD_USER_ID`, by default the one in `server/discord.js`), so it can't be used as an open proxy. In dev and preview Vite answers these routes itself.
+Карточка профиля строится по ID пользователя Discord (`profile.discord.userId`) и публичным API. japi.rest и Lanyard сначала запрашиваются через наш бэкенд (`GET /api/discord/user?id=` и `/api/discord/presence?id=`, `server/discord.js`, кэш на 10 минут и 10 секунд), потому что из России без VPN браузер может до них не достучаться; если бэкенд не отвечает, браузер обращается к ним напрямую. Живые обновления приходят через WebSocket Lanyard; если он не открылся за 10 секунд, статус вместо этого опрашивается через бэкенд каждые 30 секунд. Бэкенд проксирует только один ID пользователя (`DISCORD_USER_ID`, по умолчанию тот, что в `server/discord.js`), так что его нельзя использовать как открытый прокси. В dev и preview на эти маршруты отвечает сам Vite.
 
-| Data | Source | Updates |
+| Данные | Источник | Обновление |
 | --- | --- | --- |
-| Status, device, custom status, games, Spotify | [Lanyard](https://github.com/Phineas/lanyard) (REST + WebSocket) | live |
-| Avatar, banner, avatar decoration, server tag icon, badge icons | local copies in `src/assets/discord/`, `public/discord/avatar.png` and `src/assets/badges/icons/` (`profile.discord.media`) | manual |
-| Display name, server tag | Lanyard, with the full profile as fallback | live |
-| HypeSquad and Nitro badges (when `badges` is not set) | [japi.rest](https://japi.rest) | on page load |
-| Full badge list with hover tooltips, connections (with TikTok stats) | `profile.discord.badges`, `profile.discord.connections` | manual |
-| Member since | computed from the ID itself | — |
-| About me | `identity.bio` | manual |
-| Profile theme, name style, profile effect | `profile.discord` | manual |
-| Extra links after the connections | `profile.social` | manual |
+| Статус, устройство, пользовательский статус, игры, Spotify | [Lanyard](https://github.com/Phineas/lanyard) (REST + WebSocket) | вживую |
+| Аватар, баннер, украшение аватара, иконка тега сервера, иконки значков | локальные копии в `src/assets/discord/`, `public/discord/avatar.png` и `src/assets/badges/icons/` (`profile.discord.media`) | вручную |
+| Отображаемое имя, тег сервера | Lanyard, запасной вариант — полный профиль | вживую |
+| Значки HypeSquad и Nitro (когда `badges` не задан) | [japi.rest](https://japi.rest) | при загрузке страницы |
+| Полный список значков с подсказками, подключения (со статистикой TikTok) | `profile.discord.badges`, `profile.discord.connections` | вручную |
+| Дата регистрации | вычисляется из самого ID | — |
+| Обо мне | `identity.bio` | вручную |
+| Тема профиля, стиль имени, эффект профиля | `profile.discord` | вручную |
+| Дополнительные ссылки после подключений | `profile.social` | вручную |
 
-**Lanyard only tracks users who joined its Discord server.** Join [discord.gg/lanyard](https://discord.gg/lanyard) once — until then the card works, but without status and activities.
+**Lanyard отслеживает только пользователей, которые зашли на его Discord-сервер.** Один раз зайдите на [discord.gg/lanyard](https://discord.gg/lanyard) — до этого карточка работает, но без статуса и активностей.
 
-### Discord images
+### Картинки Discord
 
-`cdn.discordapp.com` doesn't open in Russia without a VPN, so the avatar, banner, decoration and server tag icon are stored in the project and set in `profile.discord.media` — they always win over what the API returns. They are in `src/assets/discord/` (the build adds a hash to the names, so they are cached for a year and a new file shows up right away); only the avatar is in `public/discord/`, because the link preview (`identity.avatarUrl`) is rendered from it too. Remove a field and the card falls back to the Discord CDN. After changing them in Discord, download them again (from somewhere the CDN opens). The hashes are in `https://japi.rest/discord/v1/user/<id>` → `data`:
+`cdn.discordapp.com` не открывается в России без VPN, поэтому аватар, баннер, украшение и иконка тега сервера хранятся в проекте и задаются в `profile.discord.media` — они всегда важнее того, что вернул API. Они лежат в `src/assets/discord/` (сборка добавляет к именам хэш, поэтому они кэшируются на год, а новый файл появляется сразу); только аватар лежит в `public/discord/`, потому что из него рисуется и превью ссылки (`identity.avatarUrl`). Уберите поле — и карточка возьмёт картинку с CDN Discord. После смены в Discord скачайте их заново (оттуда, где CDN открывается). Хэши есть в `https://japi.rest/discord/v1/user/<id>` → `data`:
 
 ```sh
 C=https://cdn.discordapp.com U=<user id>
@@ -114,81 +114,81 @@ curl -o src/assets/discord/decoration-animated.png "$C/avatar-decoration-presets
 curl -o src/assets/discord/clan-badge.png          "$C/clan-badges/<primary_guild.identity_guild_id>/<primary_guild.badge>.png?size=32"
 ```
 
-Badge icons from `profile.discord.badges` are in `src/assets/badges/icons/` (`$C/badge-icons/<hash>.png`).
+Иконки значков из `profile.discord.badges` лежат в `src/assets/badges/icons/` (`$C/badge-icons/<hash>.png`).
 
-Discord has no public API for connections or for the full badge list (the API gives only HypeSquad and Nitro), so both are listed in the config. Connections are shown like in Discord: an icon tile, the account name with an arrow when there is a `url` (Discord shows Epic Games and Xbox without one), and stats under the name. The `metadata` keys are the same as in Discord: `created_at`, `game_count`, `item_count_dota2`, `item_count_tf2` for Steam, `follower_count`, `following_count`, `likes_count` for TikTok. The numbers are updated by hand. TikTok blocks requests from servers with an anti-bot page, so they can't be fetched automatically; the official way is the [TikTok Display API](https://developers.tiktok.com/doc/tiktok-api-v2-get-user-info), which needs a TikTok developer app authorized by the account owner. Links from `profile.social` are added after the connections, except for services that are already in `connections`.
+У Discord нет публичного API ни для подключений, ни для полного списка значков (API отдаёт только HypeSquad и Nitro), поэтому и то и другое перечислено в конфиге. Подключения показываются как в Discord: плитка с иконкой, имя аккаунта со стрелкой, если есть `url` (Epic Games и Xbox Discord показывает без неё), и статистика под именем. Ключи `metadata` такие же, как в Discord: `created_at`, `game_count`, `item_count_dota2`, `item_count_tf2` для Steam, `follower_count`, `following_count`, `likes_count` для TikTok. Цифры обновляются вручную. TikTok отвечает на запросы с серверов антибот-страницей, поэтому получать их автоматически не выходит; официальный способ — [TikTok Display API](https://developers.tiktok.com/doc/tiktok-api-v2-get-user-info), для которого нужно приложение разработчика TikTok, авторизованное владельцем аккаунта. Ссылки из `profile.social` добавляются после подключений, кроме сервисов, которые уже есть в `connections`.
 
-Animated banners and decorations load after their static versions and are skipped entirely with `prefers-reduced-motion`.
+Анимированные баннеры и украшения загружаются после своих статичных версий и полностью пропускаются при `prefers-reduced-motion`.
 
-### Server tag card
+### Карточка тега сервера
 
-Clicking the server tag next to the username (MyTL) opens a server card like in Discord: banner, icon, name, tag, online and member counts, and the founding date (computed from the server ID). Discord has no public API for other servers, so the name, icon, banner colors, and counts are set in `profile.discord.guild`; without it the tag is a plain pill. The «Go to Server» button doesn't navigate anywhere — the label slides away and «Maybe next time :)» slides in, then it switches back. The card closes on a second click on the tag, a click elsewhere, or Esc.
+Клик по тегу сервера рядом с именем (MyTL) открывает карточку сервера как в Discord: баннер, иконка, название, тег, число людей в сети и участников и дата основания (вычисляется из ID сервера). У Discord нет публичного API для чужих серверов, поэтому название, иконка, цвета баннера и числа задаются в `profile.discord.guild`; без него тег — обычная плашка. Кнопка «Go to Server» никуда не ведёт — надпись уезжает, на её место въезжает «Maybe next time :)», потом всё возвращается. Карточка закрывается повторным кликом по тегу, кликом в другом месте или Esc.
 
-### Badge tooltips
+### Подсказки значков
 
-Hovering a badge shows a tooltip like in Discord. The kind is set per badge in `profile.discord.badges`:
+При наведении на значок появляется подсказка как в Discord. Вид задаётся для каждого значка в `profile.discord.badges`:
 
-- no `tooltip` — a dark tooltip with the badge `label` (HypeSquad, Completed a Quest, Originally known as…); long text wraps
-- `tooltip: { kind: 'detail', title, text }` — a dark tooltip with the badge icon on the left (Last Meadow Online / Level 44 Reached)
-- `tooltip: { kind: 'card', theme, imageUrl, eyebrow?, title, text? }` — a card with a big image: `light` (Orbs), `dark` (Gifting) or `nitro` (light with a golden tint, the title is followed by NITRO). The big images are stored in `src/assets/badges/`
+- без `tooltip` — тёмная подсказка с `label` значка (HypeSquad, Completed a Quest, Originally known as…); длинный текст переносится
+- `tooltip: { kind: 'detail', title, text }` — тёмная подсказка с иконкой значка слева (Last Meadow Online / Level 44 Reached)
+- `tooltip: { kind: 'card', theme, imageUrl, eyebrow?, title, text? }` — карточка с большой картинкой: `light` (Orbs), `dark` (Gifting) или `nitro` (светлая с золотистым оттенком, после заголовка стоит NITRO). Большие картинки хранятся в `src/assets/badges/`
 
-The tooltip is rendered into `<body>`, so the card never clips it. Near the edge of the screen it moves inward while the arrow stays above the badge, and it opens below the badge when there is no room above. On phones it opens on tap and closes on a tap elsewhere; with a keyboard it opens on focus.
+Подсказка рисуется в `<body>`, поэтому карточка её никогда не обрезает. У края экрана она сдвигается внутрь, а стрелка остаётся над значком; если сверху нет места, подсказка открывается под значком. На телефоне она открывается по тапу и закрывается тапом в другом месте; с клавиатуры — открывается при фокусе.
 
-## Profile Effect
+## Эффект профиля
 
-The animation over the Discord card (`profile.discord.profileEffect`) is a Discord profile effect, played with Discord's own timings. The current one is "Let's Play" («Поиграем?»): the intro plays once after the "click to me" screen is closed, then a short loop repeats every few seconds.
+Анимация поверх карточки Discord (`profile.discord.profileEffect`) — это эффект профиля Discord, который проигрывается с родными таймингами Discord. Сейчас стоит «Поиграем?» (Let's Play): вступление играет один раз после того, как закрыта заставка «click to me», затем каждые несколько секунд повторяется короткий цикл.
 
-The effect files are APNG images in `src/assets/effects/`. They are served from the site itself because the player fetches each file once and creates a new blob URL for every run, so the animation restarts from the first frame. With `prefers-reduced-motion` or data saver on, a static frame (`reducedMotionSrc`) is shown instead.
+Файлы эффекта — APNG-картинки в `src/assets/effects/`. Они отдаются с самого сайта, потому что плеер загружает каждый файл один раз и для каждого запуска создаёт новый blob URL, чтобы анимация начиналась с первого кадра. При `prefers-reduced-motion` или включённой экономии трафика вместо неё показывается статичный кадр (`reducedMotionSrc`).
 
-To use a different effect:
+Чтобы поставить другой эффект:
 
-1. Find the effect in the Discord Shop and copy its SKU from the item link (`…/shop#itemSkuId=<sku_id>`).
-2. Open `https://discord.com/api/v9/collectibles-products/<sku_id>`. In `items[0]` you get `reducedMotionSrc` and the `effects` list: `src`, `start`, `duration`, `loop`, `loopDelay`, `zIndex` for every layer.
-3. Download every `src` and `reducedMotionSrc` into `src/assets/effects/<name>/`, import them in `src/config/profile.ts` and copy the numbers into `profileEffect.layers`.
+1. Найдите эффект в магазине Discord и скопируйте его SKU из ссылки на товар (`…/shop#itemSkuId=<sku_id>`).
+2. Откройте `https://discord.com/api/v9/collectibles-products/<sku_id>`. В `items[0]` есть `reducedMotionSrc` и список `effects`: `src`, `start`, `duration`, `loop`, `loopDelay`, `zIndex` для каждого слоя.
+3. Скачайте все `src` и `reducedMotionSrc` в `src/assets/effects/<name>/`, импортируйте их в `src/config/profile.ts` и перенесите числа в `profileEffect.layers`.
 
-Remove `profileEffect` to turn the effect off.
+Чтобы выключить эффект, уберите `profileEffect`.
 
-## Tiers: MyTiers and CISTiers
+## Тиры: MyTiers и CISTiers
 
-The tiers card has two tabs. MyTiers is the default; CISTiers loads when its tab is opened for the first time. Remove `profile.cistiers` to keep only MyTiers.
+У карточки тиров две вкладки. По умолчанию открыта MyTiers; CISTiers загружается, когда её вкладку открывают впервые. Уберите `profile.cistiers`, чтобы осталась только MyTiers.
 
-**MyTiers** — loaded straight from the browser, the API sends `Access-Control-Allow-Origin: *`:
+**MyTiers** — загружается прямо из браузера, API отдаёт `Access-Control-Allow-Origin: *`:
 
-- `GET https://mytiers.ru/api/players/{nickname}` — rank, points, current and peak tier per kit
-- `GET https://mytiers.ru/api/guilds` — kit list and order
-- `https://mytiers.ru/api/avatar/{nickname}?s=256` — skin render for the avatar and banner (used by both tabs)
+- `GET https://mytiers.ru/api/players/{nickname}` — ранг, очки, текущий и пиковый тир по каждому киту
+- `GET https://mytiers.ru/api/guilds` — список китов и их порядок
+- `https://mytiers.ru/api/avatar/{nickname}?s=256` — рендер скина для аватара и баннера (используется обеими вкладками)
 
-New kits added on MyTiers appear automatically. Tile colors per kit are set in `profile.mytiers.kitColors` (keyed by kit slug); kits without a color use the tier color.
+Новые киты, добавленные на MyTiers, появляются автоматически. Цвета плиток для китов задаются в `profile.mytiers.kitColors` (ключ — slug кита); киты без цвета берут цвет тира.
 
-Kit icons and the tab logos are not loaded from the tier sites — they are stored in the project and picked up by kit slug: `src/assets/tiers/mytiers/<slug>.svg`, `src/assets/tiers/cistiers/<slug>.webp`, and `src/assets/tiers/*-logo.*` for the tabs. A kit that appears on a site later and has no file yet falls back to the site's icon until you add one.
+Иконки китов и логотипы вкладок не грузятся с сайтов тиров — они хранятся в проекте и подбираются по slug кита: `src/assets/tiers/mytiers/<slug>.svg`, `src/assets/tiers/cistiers/<slug>.webp` и `src/assets/tiers/*-logo.*` для вкладок. Кит, который появится на сайте позже и для которого ещё нет файла, показывается с иконкой сайта, пока вы не добавите свою.
 
-**CISTiers** — its [public API](https://cistiers.com/docs) has no CORS, so the browser calls our proxy `GET /api/cistiers?username=...` (`server/cistiers.js`):
+**CISTiers** — у его [публичного API](https://cistiers.com/docs) нет CORS, поэтому браузер обращается к нашему прокси `GET /api/cistiers?username=...` (`server/cistiers.js`):
 
-- downloads `https://cistiers.com/api/config` (kits, colors, icons, points per tier) and the CDN player dump `https://cdn.cistiers.com/api/dump.json`
-- caches both for an hour, as their `cache-control` asks; a stale snapshot is served instantly while a fresh one loads in the background
-- computes points and the overall place among all players
-- in production it runs in `server/`, in `npm run dev` / `npm run preview` the same module is served by Vite
+- скачивает `https://cistiers.com/api/config` (киты, цвета, иконки, очки за тир) и дамп игроков с CDN `https://cdn.cistiers.com/api/dump.json`
+- кэширует оба на час, как просит их `cache-control`; устаревший снимок отдаётся сразу, пока свежий загружается в фоне
+- считает очки и общее место среди всех игроков
+- в продакшене работает в `server/`, в `npm run dev` / `npm run preview` тот же модуль обслуживает Vite
 
-CISTiers blocks generic User-Agents and asks for a project name and contact. Set yours in `server/.env`:
+CISTiers блокирует типовые User-Agent и просит указать название проекта и контакт. Укажите свои в `server/.env`:
 
 ```bash
 CISTIERS_USER_AGENT="MySite/1.0 (+https://example.com; contact@example.com)"
 ```
 
-Each tab looks like its own site:
+Каждая вкладка выглядит как свой сайт:
 
-- **MyTiers** — tilted kit icons and the tier in the kit color, text in [Geist](https://vercel.com/font); ranked kits first, sorted by points
-- **CISTiers** — tiles as in a cistiers.com profile: the kit color over a dark gradient, the icon straight above the tier, untested kits dimmed with a dash, kits in the site's order; text in [Open Sans](https://fonts.google.com/specimen/Open+Sans)
+- **MyTiers** — наклонённые иконки китов и тир цветом кита, текст шрифтом [Geist](https://vercel.com/font); сначала киты с рангом, по убыванию очков
+- **CISTiers** — плитки как в профиле на cistiers.com: цвет кита поверх тёмного градиента, иконка прямо над тиром, непротестированные киты приглушены и с прочерком, киты в порядке сайта; текст шрифтом [Open Sans](https://fonts.google.com/specimen/Open+Sans)
 
-Both fonts are self-hosted in `src/assets/fonts/` (variable fonts, latin, latin-ext, and cyrillic as separate files, so the browser downloads only what it needs). Tab labels always use their own font, so switching tabs doesn't change their width. Tiles of both tabs have the same size, so the card height doesn't jump.
+Оба шрифта лежат в проекте в `src/assets/fonts/` (вариативные шрифты, латиница, расширенная латиница и кириллица отдельными файлами, чтобы браузер скачивал только нужное). Названия вкладок всегда написаны своим шрифтом, поэтому при переключении их ширина не меняется. Плитки обеих вкладок одного размера, поэтому высота карточки не прыгает.
 
-Tiles are not links: hovering lifts a tile and shows a tooltip in the style of the current tab's site (MyTiers — tier name and points above the tile, with a Peak note when the peak was higher; CISTiers — kit icon, name, and points following the cursor), a click only presses it. Under the grid there is one wide button to the profile on the open tab's site.
+Плитки — не ссылки: при наведении плитка приподнимается и показывает подсказку в стиле сайта текущей вкладки (MyTiers — название тира и очки над плиткой, с пометкой Peak, если пик был выше; CISTiers — иконка кита, название и очки, которые следуют за курсором), клик её только нажимает. Под сеткой одна широкая кнопка на профиль на сайте открытой вкладки.
 
-## Animated Icons
+## Анимированные иконки
 
-Icons that change state morph into each other with a spring instead of jumping ([morphicons](https://www.morphicons.com)): play ↔ pause and volume ↔ mute in the player, a music note that turns into an audio wave while a track plays, copy ↔ check on the server copy-IP button, the connection arrow turning right on hover, and a blinking eye next to the view counter. With `prefers-reduced-motion` the icons swap instantly and the eye does not blink.
+Иконки, у которых меняется состояние, не перескакивают, а с пружинкой перетекают одна в другую ([morphicons](https://www.morphicons.com)): play ↔ pause и громкость ↔ mute в плеере, нота, которая превращается в звуковую волну, пока играет трек, копирование ↔ галочка на кнопке копирования IP сервера, стрелка подключения, которая поворачивается вправо при наведении, и моргающий глаз рядом со счётчиком просмотров. При `prefers-reduced-motion` иконки меняются мгновенно, а глаз не моргает.
 
-morphicons takes icon data, not components: static icons come from `lucide-vue-next`, morphing ones from the `lucide` data package. Keep both at the same version so the icons match:
+morphicons принимает данные иконок, а не компоненты: статичные иконки берутся из `lucide-vue-next`, перетекающие — из пакета с данными `lucide`. Держите оба на одной версии, чтобы иконки совпадали:
 
 ```vue
 <script setup lang="ts">
@@ -201,84 +201,84 @@ import { MorphIcon } from 'morphicons/vue'
 </template>
 ```
 
-## Minecraft Server Status
+## Статус Minecraft-сервера
 
-The server tile (`profile.server`) is a small Minecraft «Multiplayer» screen: a heading like the other tiles (`title`, `description`), the dark server list with separators, the server's row in it (icon, name, MOTD, ping icon and the online count), the «Scanning for games on your local network» line with running dots, and two game-style buttons: «Play» opens `siteUrl` in a new tab, «Refresh» pings the server again (the ping bars run and the count is hidden while it waits, like in the game). Texts are in `labels`.
+Плитка сервера (`profile.server`) — маленький экран Minecraft «Сетевая игра»: заголовок как у остальных плиток (`title`, `description`), тёмный список серверов с разделителями, в нём строка сервера (иконка, название, MOTD, иконка пинга и онлайн), строка «Поиск игр в локальной сети» с бегущими точками и две кнопки как в игре: «Играть» открывает `siteUrl` в новой вкладке, «Обновить» пингует сервер заново (полоски пинга бегут, а онлайн скрыт, пока идёт ожидание, как в игре). Тексты задаются в `labels`.
 
-On desktop the tile stretches down to the bottom of the player on the left, so its height depends on the Discord card. Only the row in the list is required; the buttons, the heading and the LAN line appear in that order when the tile is tall enough, and the content never makes the tile taller — so the neighbouring tiles never move. On phones (narrower than 768 px) the whole screen is shown and the row fills the full width.
+На компьютере плитка тянется вниз до низа плеера слева, поэтому её высота зависит от карточки Discord. Обязательна только строка в списке; кнопки, заголовок и строка про локальную сеть появляются в этом порядке, когда плитке хватает высоты, а содержимое никогда не делает плитку выше — поэтому соседние плитки не сдвигаются. На телефоне (уже 768 px) показывается весь экран, а строка занимает всю ширину.
 
-- The row is a game screenshot at GUI scale 2 (610×72): `motd.image`, with a transparent background and an empty icon square. A click selects it like in the game — a white frame on black, drawn by the site; a click anywhere else (buttons included), a second click on the row, Tab or Esc removes the selection.
-- The icon is `motd.logo` in high quality (not the pixelated 64×64 server icon). Hovering the row shades the icon and shows the «Play» arrow (`motd.joinImage`), hovering the arrow highlights it (`motd.joinHighlightedImage`), a click on it opens `siteUrl` in a new tab. On phones the arrow appears on a selected row: tap the row, then tap the arrow.
-- The online count («45/991») is drawn on top in the top right corner, like in the game: in the game font, with the same vertical gradient and shadow, 13 px left of the ping icon (`src/utils/minecraftText.ts`). The digits 4, 5, 9, 1 and «/» were taken pixel by pixel from a game screenshot; 0, 2, 3, 6, 7 and 8 were not on it and are drawn in the same style — fix any of them right in the glyph table. While the server hasn't answered or is offline the count is hidden.
-- Hovering the count or the ping icon shows `motd.tooltipImage` next to the cursor, like a game tooltip (on phones — tap, it hides on the next tap). `motd.tooltipText` is the same text for screen readers.
-- The row is drawn on a canvas so it can't be dragged or saved by a long press. On desktop its size is picked so that one game GUI pixel is a whole number of screen pixels (610 px wide), otherwise the pixels come out uneven; on phones it fills the width. If the icon or the ping icon moves in a new screenshot, update the constants at the top of `ServerStatus.vue`.
+- Строка — скриншот игры при масштабе интерфейса 2 (610×72): `motd.image`, с прозрачным фоном и пустым квадратом под иконку. Клик выделяет её как в игре — белая рамка на чёрном, её рисует сайт; клик в любом другом месте (в том числе по кнопкам), повторный клик по строке, Tab или Esc снимают выделение.
+- Иконка — `motd.logo` в высоком качестве (а не пиксельная иконка сервера 64×64). При наведении на строку иконка затемняется и появляется стрелка «Играть» (`motd.joinImage`), при наведении на стрелку она подсвечивается (`motd.joinHighlightedImage`), клик по ней открывает `siteUrl` в новой вкладке. На телефоне стрелка появляется на выделенной строке: тапните по строке, затем по стрелке.
+- Онлайн («45/991») рисуется поверх в правом верхнем углу, как в игре: игровым шрифтом, с тем же вертикальным градиентом и тенью, в 13 px левее иконки пинга (`src/utils/minecraftText.ts`). Цифры 4, 5, 9, 1 и «/» сняты попиксельно со скриншота игры; 0, 2, 3, 6, 7 и 8 на нём не было, они нарисованы в том же стиле — любую из них можно поправить прямо в таблице глифов. Пока сервер не ответил или выключен, онлайн скрыт.
+- При наведении на онлайн или иконку пинга рядом с курсором появляется `motd.tooltipImage`, как подсказка в игре (на телефоне — по тапу, скрывается следующим тапом). `motd.tooltipText` — тот же текст для скринридеров.
+- Строка рисуется на canvas, чтобы её нельзя было перетащить или сохранить долгим нажатием. На компьютере её размер подобран так, чтобы один пиксель интерфейса игры был целым числом пикселей экрана (610 px в ширину), иначе пиксели выходят неровными; на телефоне она занимает всю ширину. Если на новом скриншоте иконка или иконка пинга сдвинется, обновите константы в начале `ServerStatus.vue`.
 
-Data comes from our `GET /api/server` (`server/minecraft.js`): the backend pings the server itself over the Minecraft Server List Ping protocol (SRV record first, then port 25565) and caches the answer for 30 seconds; the tile refreshes every 30 seconds. «Refresh» asks for `?fresh=1` — a new ping, but not more often than once every 5 seconds. It's faster than [api.mcsrvstat.us](https://api.mcsrvstat.us), which caches for 5 minutes and is often slow without a VPN from Russia — mcsrvstat.us is only used when the backend doesn't answer. In dev and preview Vite answers `/api/server` itself. The pinged address is `cisprac.xyz` by default (`server/minecraft.js`); set `MC_SERVER_ADDRESS` (`host` or `host:port`) for another server. Turn the tile off with `features.serverStatus`.
+Данные приходят из нашего `GET /api/server` (`server/minecraft.js`): бэкенд сам пингует сервер по протоколу Minecraft Server List Ping (сначала SRV-запись, затем порт 25565) и кэширует ответ на 30 секунд; плитка обновляется каждые 30 секунд. «Обновить» запрашивает `?fresh=1` — новый пинг, но не чаще раза в 5 секунд. Это быстрее, чем [api.mcsrvstat.us](https://api.mcsrvstat.us), который кэширует на 5 минут и из России без VPN часто тормозит — mcsrvstat.us используется, только когда бэкенд не отвечает. В dev и preview на `/api/server` отвечает сам Vite. По умолчанию пингуется адрес `cisprac.xyz` (`server/minecraft.js`); для другого сервера задайте `MC_SERVER_ADDRESS` (`host` или `host:port`). Выключить плитку — `features.serverStatus`.
 
-- `address` — the IP players connect to; its online count is shown
-- `siteUrl` — opened by the arrow and «Play»
-- `title`, `description`, `labels` — texts of the tile
-- `motd` — the images and the tooltip text described above
+- `address` — IP, к которому подключаются игроки; показывается его онлайн
+- `siteUrl` — открывается стрелкой и кнопкой «Играть»
+- `title`, `description`, `labels` — тексты плитки
+- `motd` — картинки и текст подсказки, описанные выше
 
-The partner pills (`profile.partners`) sit under the tiers card in one row; their icons are the same logos stored in the project.
+Плашки партнёров (`profile.partners`) стоят в один ряд под карточкой тиров; их иконки — те же логотипы, что хранятся в проекте.
 
-## Link Preview
+## Превью ссылки
 
-`vite-plugins/og-image.ts` renders a 1200×630 `og.png` (avatar, nickname, bio, site host) with [satori](https://github.com/vercel/satori) and [resvg](https://github.com/yisibl/resvg-js) on every build, and adds `description`, `og:*`, and `twitter:*` meta tags from `src/config/identity.ts`. In dev the image is available at `http://localhost:5173/og.png`.
+`vite-plugins/og-image.ts` при каждой сборке рисует `og.png` размером 1200×630 (аватар, ник, био, домен сайта) с помощью [satori](https://github.com/vercel/satori) и [resvg](https://github.com/yisibl/resvg-js) и добавляет мета-теги `description`, `og:*` и `twitter:*` из `src/config/identity.ts`. В режиме разработки картинка доступна по адресу `http://localhost:5173/og.png`.
 
-`og:image` must be an absolute URL, so keep `identity.siteUrl` pointing to the real domain.
+`og:image` должен быть абсолютным URL, поэтому `identity.siteUrl` должен указывать на настоящий домен.
 
-## Music
+## Музыка
 
-Put your audio files in:
+Положите аудиофайлы в:
 
 ```text
 public/music/
 ```
 
-Supported extensions: `.mp3`, `.ogg`, `.wav`, `.m4a`, `.flac`, `.opus`.
+Поддерживаемые расширения: `.mp3`, `.ogg`, `.wav`, `.m4a`, `.flac`, `.opus`.
 
-`vite-plugins/music-manifest.ts` automatically generates:
+`vite-plugins/music-manifest.ts` автоматически генерирует:
 
 ```text
 public/music/manifest.json
 ```
 
-Do not publish copyrighted tracks unless you have the right to distribute them.
+Не публикуйте треки, защищённые авторским правом, если у вас нет права их распространять.
 
-## Photos
+## Фото
 
-Photos live in `src/assets/photos/` as WebP: the build adds a hash to their names, so browsers cache them for a year and a replaced photo shows up right away. The cells are a few hundred pixels wide, so 1440 px on the long side is plenty. Convert a new photo with `cwebp` (`brew install webp`):
+Фото лежат в `src/assets/photos/` в формате WebP: сборка добавляет к их именам хэш, поэтому браузеры кэшируют их на год, а заменённое фото появляется сразу. Ячейки шириной в несколько сотен пикселей, так что 1440 px по длинной стороне хватает с запасом. Новое фото конвертируйте через `cwebp` (`brew install webp`):
 
 ```sh
-cwebp -q 80 -m 6 -metadata none -resize 1440 0 photo.jpg -o src/assets/photos/photo1.webp   # landscape
-cwebp -q 80 -m 6 -metadata none -resize 0 1440 photo.jpg -o src/assets/photos/photo4.webp   # portrait
+cwebp -q 80 -m 6 -metadata none -resize 1440 0 photo.jpg -o src/assets/photos/photo1.webp   # горизонтальное
+cwebp -q 80 -m 6 -metadata none -resize 0 1440 photo.jpg -o src/assets/photos/photo4.webp   # вертикальное
 ```
 
-A file in `public/photos/` also works (`photoUrl` falls back to it), but without the hash it is cached for a week under the same name.
+Файл в `public/photos/` тоже работает (`photoUrl` ищет его там, если в `src/assets/photos/` нет), но без хэша он кэшируется на неделю под тем же именем.
 
-The gallery (`profile.gallery.photos`) is a bento for up to 6 photos: the 1st is wide on top, the 2nd and 3rd are squares on the left, the 4th is tall on the right (good for a vertical photo), the 5th and 6th fill the bottom row. The layout adapts to the number of photos, and a photo whose file is missing is skipped, so there are never empty or broken cells. Two extra places are already in the config: `photo5.webp` and `photo6.webp`.
+Галерея (`profile.gallery.photos`) — бенто до 6 фото: 1-е широкое сверху, 2-е и 3-е — квадраты слева, 4-е высокое справа (подходит для вертикального фото), 5-е и 6-е заполняют нижний ряд. Раскладка подстраивается под число фото, а фото, файла которого нет, пропускается, так что пустых или сломанных ячеек не бывает. В конфиге уже есть два запасных места: `photo5.webp` и `photo6.webp`.
 
-A click on a photo opens it full screen: it grows out of its cell and flies back on close. Arrows, the ← → keys and swipes flip through the photos; the cross, Esc, a click outside the photo or a swipe down close it. Each photo can have a `description` — text shown to the right of the photo (below it on narrow screens); `\n` starts a new line, and an empty description shows the photo alone:
+Клик по фото открывает его на весь экран: оно вырастает из своей ячейки и улетает обратно при закрытии. Стрелки, клавиши ← → и свайпы листают фото; крестик, Esc, клик мимо фото или свайп вниз закрывают просмотр. У каждого фото может быть `description` — текст справа от фото (на узком экране под ним); `\n` начинает новую строку, а с пустым описанием фото открывается одно:
 
 ```ts
-{ src: photoUrl('photo1.webp'), description: 'First line\nSecond line' },
+{ src: photoUrl('photo1.webp'), description: 'Первая строка\nВторая строка' },
 ```
 
-The setup photo frame takes the proportions of the photo itself, so a new setup photo is never cropped.
+Рамка фото сетапа принимает пропорции самого фото, поэтому новое фото сетапа никогда не обрезается.
 
-## Optional Backend
+## Необязательный бэкенд
 
-The `server/` folder contains a small Express API:
+В папке `server/` лежит небольшой API на Express:
 
 - `GET /api/health`
 - `GET /api/views`
 - `POST /api/views`
 - `GET /api/cistiers?username=...`
 
-Views are stored in SQLite through `better-sqlite3`.
+Просмотры хранятся в SQLite через `better-sqlite3`.
 
-Local backend setup:
+Запуск бэкенда локально:
 
 ```bash
 cd server
@@ -287,41 +287,41 @@ cp .env.example .env
 npm start
 ```
 
-Then proxy `/api/*` to `127.0.0.1:3000` in your production web server, or use the included deploy examples as a starting point.
+Затем в продакшен-веб-сервере проксируйте `/api/*` на `127.0.0.1:3000` или возьмите за основу примеры для деплоя из проекта.
 
-## Deployment
+## Деплой
 
-For static-only hosting, deploy the `dist/` folder after:
+Для чисто статического хостинга выложите папку `dist/` после:
 
 ```bash
 npm run build
 ```
 
-Static hosting covers everything except the view counter and the CISTiers tab — for those, also deploy `server/` and run it behind Nginx/Caddy/systemd. Example configs are in `deploy/`.
+Статический хостинг покрывает всё, кроме счётчика просмотров и вкладки CISTiers — для них разверните ещё и `server/` и запустите его за Nginx/Caddy/systemd. Примеры конфигов — в `deploy/`.
 
-`deploy.sh` is intentionally generic and expects environment variables:
+`deploy.sh` намеренно сделан универсальным и ждёт переменные окружения:
 
 ```bash
 REMOTE_HOST=example.com REMOTE_USER=deploy REMOTE_ROOT=/var/www/my-site ./deploy.sh
 ```
 
-## Open Source Notes
+## Заметки про открытый код
 
-This repository intentionally ignores:
+Репозиторий намеренно игнорирует:
 
 - `node_modules/`
 - `dist/`
-- `.env` files
+- файлы `.env`
 
-Before publishing, run:
+Перед публикацией выполните:
 
 ```bash
 git status --short
 git diff --cached --stat
 ```
 
-and make sure you are not committing private media, secrets, or server credentials.
+и убедитесь, что не коммитите личные медиафайлы, секреты или доступы к серверу.
 
-## License
+## Лицензия
 
 MIT
