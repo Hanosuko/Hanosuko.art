@@ -127,9 +127,9 @@ export function useDiscordProfile(userId: string, media: DiscordMedia = {}) {
         return
       }
       if (message.op === 1 && message.d?.heartbeat_interval) {
-        socket?.send(JSON.stringify({ op: 2, d: { subscribe_to_id: userId } }))
+        current.send(JSON.stringify({ op: 2, d: { subscribe_to_id: userId } }))
         window.clearInterval(heartbeat)
-        heartbeat = window.setInterval(() => socket?.send(JSON.stringify({ op: 3 })), message.d.heartbeat_interval)
+        heartbeat = window.setInterval(() => current.send(JSON.stringify({ op: 3 })), message.d.heartbeat_interval)
         reconnectDelay = 2000
       } else if (message.op === 0 && message.d?.discord_status) {
         presence.value = message.d as LanyardPresence
@@ -157,6 +157,8 @@ export function useDiscordProfile(userId: string, media: DiscordMedia = {}) {
       if (!disposed) connect()
     } catch (caught) {
       console.warn('[discord] presence fetch failed:', caught instanceof Error ? caught.message : caught)
+      // Разовый сбой — не повод остаться без статуса до перезагрузки страницы
+      startPolling()
     }
   }
 
