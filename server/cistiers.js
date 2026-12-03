@@ -3,7 +3,8 @@
 // Модуль общий: его использует server/index.js и dev-плагин Vite (vite-plugins/cistiers-dev-api.ts).
 
 const CONFIG_URL = 'https://cistiers.com/api/config'
-const DUMP_URL = 'https://cdn.cistiers.com/api/dump.json'
+// Дамп с пиками: в peak_tiers есть только киты, где лучший тир выше текущего
+const DUMP_URL = 'https://cdn.cistiers.com/api/dump-with-peaks.json'
 const CACHE_TTL_MS = 60 * 60 * 1000
 const USERNAME_RE = /^[A-Za-z0-9_.]{2,32}$/
 
@@ -34,7 +35,7 @@ const buildSnapshot = (config, dump) => {
   for (const [nickname, entry] of Object.entries(dump.data ?? {})) {
     const tiers = entry.tiers ?? {}
     const points = Object.values(tiers).reduce((sum, tier) => sum + (tierPoints[tier] ?? 0), 0)
-    players.set(nickname.toLowerCase(), { nickname, tiers, points })
+    players.set(nickname.toLowerCase(), { nickname, tiers, peaks: entry.peak_tiers ?? {}, points })
     allPoints.push(points)
   }
   allPoints.sort((a, b) => b - a)
@@ -112,6 +113,7 @@ export const createCistiersClient = ({ userAgent = DEFAULT_USER_AGENT } = {}) =>
             iconUrl: list.icon || null,
             color: list.color || null,
             tier,
+            peak: player.peaks[list.name] ?? null,
             points: tier ? (snap.tierPoints[tier] ?? 0) : 0,
           }
         }),

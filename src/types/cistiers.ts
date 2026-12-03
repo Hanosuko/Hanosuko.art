@@ -6,6 +6,8 @@ export interface CistiersKit {
   iconUrl: string | null
   color: string | null
   tier: string | null
+  // Пиковый тир — только если он выше текущего
+  peak: string | null
   points: number
 }
 
