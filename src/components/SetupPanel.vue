@@ -114,8 +114,6 @@ const onPhotoLoad = (event: Event): void => {
   border-radius: 0.7rem;
   background: var(--color-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   transition:
     border-color 0.25s ease,
     box-shadow 0.25s ease,
