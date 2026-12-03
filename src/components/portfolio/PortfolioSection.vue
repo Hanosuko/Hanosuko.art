@@ -1,196 +1,276 @@
 <script setup lang="ts">
 // Портфолио под плитками главной. Тексты и списки — в src/config/portfolio.ts
-import { ArrowUpRight } from 'lucide-vue-next'
+import { ArrowUpRight, Send } from 'lucide-vue-next'
 import { portfolio } from '@/config/portfolio'
+import { profile } from '@/config/profile'
 import ProjectShowcase from './ProjectShowcase.vue'
+
+// Адрес один на весь сайт: profile.ts → social
+const telegram = profile.social.find((link) => link.kind === 'telegram')
 </script>
 
 <template>
-  <div id="portfolio" class="portfolio" lang="ru">
-    <header class="hero">
-      <h2>{{ portfolio.headline }}</h2>
-      <p>{{ portfolio.intro }}</p>
+  <section id="portfolio" class="portfolio" lang="ru" aria-labelledby="portfolio-title">
+    <header class="tile glass-card intro">
+      <div>
+        <h2 id="portfolio-title">{{ portfolio.headline }}</h2>
+        <p>{{ portfolio.intro }}</p>
+      </div>
+      <a v-if="telegram" class="contact" :href="telegram.url" target="_blank" rel="noopener noreferrer">
+        <Send :size="16" aria-hidden="true" /> Написать в Telegram
+      </a>
     </header>
 
-    <section id="projects">
-      <h3>Проекты</h3>
-      <div class="projects">
-        <ProjectShowcase v-for="project in portfolio.projects" :key="project.id" :project="project" />
-      </div>
-    </section>
+    <ProjectShowcase v-for="project in portfolio.projects" :key="project.id" :project="project" />
 
-    <section id="experience">
-      <h3>Опыт</h3>
-      <ul class="rows">
-        <li v-for="job in portfolio.experience" :key="job.name">
-          <a :href="job.url" target="_blank" rel="noopener noreferrer">
-            <strong>{{ job.name }}</strong>
-            <span>{{ job.role }}</span>
-            <span class="side">{{ job.period }}</span>
-            <ArrowUpRight class="go" :size="16" aria-hidden="true" />
-          </a>
-        </li>
-      </ul>
-    </section>
+    <div class="pair">
+      <section class="tile glass-card">
+        <h3>Стек</h3>
+        <dl class="rows">
+          <div v-for="group in portfolio.skills" :key="group.title" class="row skill">
+            <dt>{{ group.title }}</dt>
+            <dd>{{ group.items.join(', ') }}</dd>
+          </div>
+        </dl>
+      </section>
 
-    <section id="skills">
-      <h3>Стек</h3>
-      <dl class="skills">
-        <div v-for="group in portfolio.skills" :key="group.title">
-          <dt>{{ group.title }}</dt>
-          <dd>{{ group.items.join(', ') }}</dd>
-        </div>
-      </dl>
-    </section>
+      <section class="tile glass-card">
+        <h3>Опыт</h3>
+        <ul class="rows">
+          <li v-for="job in portfolio.experience" :key="job.name" class="row job">
+            <a :href="job.url" target="_blank" rel="noopener noreferrer">
+              {{ job.name }} <ArrowUpRight :size="14" aria-hidden="true" />
+            </a>
+            <span class="role">{{ job.role }}</span>
+            <span class="muted">{{ job.about }}</span>
+            <span v-if="job.period" class="muted period">{{ job.period }}</span>
+          </li>
+        </ul>
+      </section>
+    </div>
 
-    <section id="open-source">
+    <section class="tile glass-card">
       <h3>Открытый код</h3>
-      <ul class="rows">
+      <ul class="repos">
         <li v-for="repo in portfolio.openSource" :key="repo.name">
           <a :href="repo.url" target="_blank" rel="noopener noreferrer">
-            <strong>{{ repo.name }}</strong>
-            <span>{{ repo.text }}</span>
-            <span class="side">{{ repo.stack }}</span>
-            <ArrowUpRight class="go" :size="16" aria-hidden="true" />
+            {{ repo.name }} <ArrowUpRight :size="14" aria-hidden="true" />
           </a>
+          <span class="muted">{{ repo.text }}</span>
         </li>
       </ul>
     </section>
-  </div>
+  </section>
 </template>
 
 <style scoped>
+/* Та же сетка, что у плиток выше: ширина, зазор и колонки 5:7 — см. .bento в App.vue */
 .portfolio {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(3rem, 7vw, 5rem);
-  width: 100%;
-  max-width: 72rem;
-  padding: clamp(2rem, 6vw, 4rem) 0;
-}
-
-.hero h2 {
-  max-width: 20ch;
-  margin: 0 0 1rem;
-  font-size: clamp(1.6rem, 4.6vw, 3rem);
-  line-height: 1.15;
-  font-weight: 700;
-  text-wrap: balance;
-}
-
-.hero p {
-  max-width: 44rem;
-  margin: 0;
-  color: var(--color-text-muted);
-  line-height: 1.7;
-}
-
-h3 {
-  margin: 0 0 1.25rem;
-  font-size: clamp(1.3rem, 3vw, 1.9rem);
-  font-weight: 700;
-}
-
-.projects {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-}
-
-.rows {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid #2c2c2c;
-}
-
-.rows li {
-  border-bottom: 1px solid #2c2c2c;
-}
-
-.rows a {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 3fr) auto;
-  align-items: center;
   gap: 1rem;
-  padding: 1.1rem 0;
-  font-size: 0.9rem;
+  width: 100%;
+  max-width: 72rem;
+  font-size: 0.85rem;
   line-height: 1.5;
 }
 
-.rows strong {
-  overflow-wrap: anywhere;
+.pair {
+  display: grid;
+  gap: inherit;
 }
 
-.rows span {
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border-radius: 1.5rem;
+}
+
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intro {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.intro > div {
+  flex: 1 1 26rem;
+  min-width: 0;
+}
+
+h2 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.intro p {
+  max-width: 46rem;
   color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
-.side {
+.contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 0.85rem;
+  background: var(--color-text);
+  color: var(--color-background);
+  font-weight: 700;
+  transition: opacity 0.2s ease;
+}
+
+/* Как заголовки плиток My Server и My Setup */
+.tile > h3 {
+  color: var(--color-accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Отступ последней строки уходит в отступ плитки, иначе снизу пустовато */
+.rows {
+  display: grid;
+  flex: 1;
+  margin-bottom: -0.6rem;
+}
+
+.row {
+  display: grid;
+  align-content: center;
+  gap: 0.15rem 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.skill dt,
+.muted {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+}
+
+.job {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.role,
+.period {
   text-align: right;
 }
 
-.go {
-  color: var(--color-text-muted);
-  transition: transform 0.2s ease;
-}
-
-.skills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 1.75rem 2.5rem;
-  margin: 0;
-}
-
-.skills dt {
-  margin-bottom: 0.4rem;
+.job a,
+.repos a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.35rem;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
-.skills dd {
-  margin: 0;
+.job svg,
+.repos svg {
+  flex: none;
   color: var(--color-text-muted);
-  font-size: 0.9rem;
-  line-height: 1.7;
+}
+
+.repos {
+  display: grid;
+  gap: 1rem 1.5rem;
+}
+
+.repos li {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
 }
 
 a:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.contact:focus-visible {
+  border-radius: 0.85rem;
 }
 
 @media (hover: hover) {
-  .rows a:hover span {
-    color: var(--color-text);
+  .contact:hover {
+    opacity: 0.85;
   }
 
-  .rows a:hover .go {
-    transform: translate(2px, -2px);
+  .job a:hover,
+  .repos a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Строк в стеке и опыте поровну: линии соседних плиток совпадают */
+  .rows {
+    grid-auto-rows: 1fr;
+  }
+
+  .repos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .pair {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .portfolio {
+    gap: 0.75rem;
   }
 }
 
 @media (max-width: 640px) {
-  .rows a {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.2rem 1rem;
+  .tile {
+    padding: 1rem;
   }
 
-  .rows strong,
-  .rows span {
-    grid-column: 1;
+  .contact {
+    flex: 1;
   }
+}
 
-  .side {
-    text-align: left;
-  }
-
-  .side:empty {
-    display: none;
-  }
-
-  .go {
-    grid-column: 2;
-    grid-row: 1;
+@media (prefers-reduced-motion: reduce) {
+  .contact {
+    transition: none;
   }
 }
 </style>
