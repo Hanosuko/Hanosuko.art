@@ -52,7 +52,6 @@ export const portfolio = {
         'Мой Minecraft PvP-сервер. Дизайн и разработка: сайт с магазином и турнирами, админка, плагины и боты.',
       links: [
         { label: 'cisprac.xyz', url: 'https://www.cisprac.xyz' },
-        { label: 'Код магазина', url: 'https://github.com/Hanosuko/cispractice-frontend' },
       ],
       stack: ['Vue', 'TypeScript', 'Fastify', 'Prisma', 'Redis', 'Java', 'Docker'],
       sets: [
