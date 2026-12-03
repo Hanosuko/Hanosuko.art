@@ -152,14 +152,7 @@ export const profile: Profile = {
   ],
 
   // 👇 КАСТОМНЫЕ ССЫЛКИ — любые произвольные. enabled: false скрывает ссылку.
-  // Путь от корня сайта (/portfolio/) открывается в той же вкладке.
   customLinks: [
-    {
-      title: 'Портфолио',
-      url: '/portfolio/',
-      description: 'проекты, опыт и стек',
-      enabled: true,
-    },
     {
       title: 'Personal site',
       url: 'https://Hanosuko.art',

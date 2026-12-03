@@ -8,11 +8,7 @@ const links = computed(() =>
   profile.customLinks.filter((link) => link.enabled && link.url.trim().length > 0),
 )
 
-// Своя страница: путь от корня, но не //чужой.сайт
-const isInternal = (url: string): boolean => /^\/(?!\/)/.test(url)
-
 const sanitize = (url: string): string => {
-  if (isInternal(url)) return url
   if (/^https?:\/\//i.test(url)) return url
   if (/^mailto:/i.test(url)) return url
   return '#'
@@ -25,7 +21,7 @@ const sanitize = (url: string): string => {
       v-for="link in links"
       :key="link.url"
       :href="sanitize(link.url)"
-      :target="isInternal(link.url) ? undefined : '_blank'"
+      target="_blank"
       rel="noopener noreferrer"
       class="custom-link glass-card"
     >
@@ -42,7 +38,7 @@ const sanitize = (url: string): string => {
 <style scoped>
 .custom-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   gap: 0.5rem;
   width: 100%;
 }
