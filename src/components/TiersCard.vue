@@ -90,6 +90,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', hideTip, { capture: t
 
 const nickname = computed(() => tierProfile.value?.nickname ?? mytiers.username)
 // Рендер скина по нику — один и тот же для обеих вкладок
+// loading="lazy" в шаблоне — чтобы зависший mytiers.ru не задерживал событие load всей страницы
 const skinUrl = new URL(`/api/avatar/${encodeURIComponent(mytiers.username)}?s=256`, mytiers.siteUrl).href
 
 const score = computed(() => tierProfile.value?.points ?? 0)
@@ -103,7 +104,7 @@ const hideBrokenImage = (event: Event): void => {
 <template>
   <section class="mytiers glass-card" :class="`is-${activeId}`" aria-label="Minecraft tiers">
     <div class="mt-banner" aria-hidden="true">
-      <img class="mt-banner-img" :src="skinUrl" alt="" @error="hideBrokenImage" />
+      <img class="mt-banner-img" :src="skinUrl" alt="" loading="lazy" @error="hideBrokenImage" />
     </div>
 
     <div class="mt-tabs" role="tablist" aria-label="Tier list" @keydown="onTabsKeydown">
@@ -126,7 +127,7 @@ const hideBrokenImage = (event: Event): void => {
     </div>
 
     <div class="mt-avatar-wrap">
-      <img class="mt-avatar" :src="skinUrl" :alt="nickname" decoding="async" @error="hideBrokenImage" />
+      <img class="mt-avatar" :src="skinUrl" :alt="nickname" loading="lazy" decoding="async" @error="hideBrokenImage" />
     </div>
 
     <div id="mt-tabpanel" class="mt-panel" role="tabpanel" :aria-label="active.label">
