@@ -82,6 +82,7 @@ export const portfolio = {
             ['orders', 'Заказы'],
             ['tickets', 'Тикеты'],
             ['moderation', 'Модерация'],
+            ['server', 'Сервер'],
           ]),
         },
       ],
