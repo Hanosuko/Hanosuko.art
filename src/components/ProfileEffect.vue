@@ -5,8 +5,8 @@ import { useIntro } from '@/composables/useIntro'
 
 const props = defineProps<{ effect: ProfileEffect }>()
 
-// Эффект профиля Discord: APNG-слои поверх карточки с таймингами Discord — слой появляется через start мс,
-// играет duration мс, петля повторяется через loopDelay. APNG нельзя перезапустить с первого кадра,
+// Эффект профиля Discord: анимированные AVIF-слои поверх карточки с таймингами Discord — слой появляется через start мс,
+// играет duration мс, петля повторяется через loopDelay. Картинку нельзя перезапустить с первого кадра,
 // поэтому файл скачивается один раз, а на каждый показ создаётся новый blob-URL — для браузера это новая картинка.
 
 interface ShownLayer {
@@ -35,7 +35,7 @@ let nextId = 0
 const download = (src: string): Promise<Blob | null> => {
   let file = files.get(src)
   if (!file) {
-    // Эффект весит ~7 МБ (растровые точки почти не сжимаются) — низкий приоритет,
+    // Эффект весит ~2 МБ (растровые точки плохо сжимаются) — низкий приоритет,
     // чтобы шрифты, аватар и остальная страница грузились первыми
     file = fetch(src, { priority: 'low' })
       .then((response) => (response.ok ? response.blob() : null))

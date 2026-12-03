@@ -24,8 +24,8 @@ import motdLogo from '@/assets/server/logo.webp'
 import motdJoinImage from '@/assets/server/motd-join.webp'
 import motdJoinHighlightedImage from '@/assets/server/motd-join-highlighted.webp'
 import motdTooltipImage from '@/assets/server/motd-tooltip.png'
-import letsPlayIntro from '@/assets/effects/lets-play/intro.png'
-import letsPlayLoop from '@/assets/effects/lets-play/loop.png'
+import letsPlayIntro from '@/assets/effects/lets-play/intro.avif'
+import letsPlayLoop from '@/assets/effects/lets-play/loop.avif'
 import letsPlayStatic from '@/assets/effects/lets-play/static.png'
 
 const photoAssets = import.meta.glob('/src/assets/photos/*.{avif,gif,jpeg,jpg,png,webp}', {

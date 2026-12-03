@@ -138,13 +138,19 @@ curl -o src/assets/discord/clan-badge.png          "$C/clan-badges/<primary_guil
 
 Анимация поверх карточки Discord (`profile.discord.profileEffect`) — это эффект профиля Discord, который проигрывается с родными таймингами Discord. Сейчас стоит «Поиграем?» (Let's Play): вступление играет один раз после того, как закрыта заставка «click to me», затем каждые несколько секунд повторяется короткий цикл.
 
-Файлы эффекта — APNG-картинки в `src/assets/effects/`. Они отдаются с самого сайта, потому что плеер загружает каждый файл один раз и для каждого запуска создаёт новый blob URL, чтобы анимация начиналась с первого кадра. При `prefers-reduced-motion` или включённой экономии трафика вместо неё показывается статичный кадр (`reducedMotionSrc`).
+Файлы эффекта — анимированные AVIF в `src/assets/effects/`. Discord отдаёт их в APNG, но в AVIF они втрое легче (7 МБ → 2,3 МБ) при том же виде и тех же таймингах. Они отдаются с самого сайта, потому что плеер загружает каждый файл один раз и для каждого запуска создаёт новый blob URL, чтобы анимация начиналась с первого кадра. При `prefers-reduced-motion` или включённой экономии трафика вместо неё показывается статичный кадр (`reducedMotionSrc`).
 
 Чтобы поставить другой эффект:
 
 1. Найдите эффект в магазине Discord и скопируйте его SKU из ссылки на товар (`…/shop#itemSkuId=<sku_id>`).
 2. Откройте `https://discord.com/api/v9/collectibles-products/<sku_id>`. В `items[0]` есть `reducedMotionSrc` и список `effects`: `src`, `start`, `duration`, `loop`, `loopDelay`, `zIndex` для каждого слоя.
-3. Скачайте все `src` и `reducedMotionSrc` в `src/assets/effects/<name>/`, импортируйте их в `src/config/profile.ts` и перенесите числа в `profileEffect.layers`.
+3. Скачайте все `src` и `reducedMotionSrc` в `src/assets/effects/<name>/` и пережмите анимации (`brew install ffmpeg libavif`), после чего удалите исходные PNG:
+
+   ```sh
+   node scripts/apng-to-avif.mjs intro.png src/assets/effects/<name>/intro.avif
+   ```
+
+4. Импортируйте файлы в `src/config/profile.ts` и перенесите числа в `profileEffect.layers`.
 
 Чтобы выключить эффект, уберите `profileEffect`.
 
