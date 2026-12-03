@@ -44,21 +44,21 @@ const screens = (folder: string, list: Array<[file: string, title: string]>): Sc
   }))
 
 export const portfolio = {
-  headline: 'Делаю проекты целиком: от макета до сервера',
+  headline: 'Делаю сайты и серверы: от макета до запуска',
   intro:
-    'Fullstack-разработчик и UI/UX-дизайнер. Рисую интерфейс, пишу фронтенд и бэкенд, поднимаю серверы и слежу за сетью. Ещё делаю 3D, монтирую видео и рисую.',
+    'Собираю интерфейсы в Figma, пишу фронтенд и бэкенд, настраиваю серверы и сеть. Ещё моделирую в Blender, монтирую видео и рисую.',
 
   projects: [
     {
       id: 'cisprac',
       title: 'CISPractice',
       description:
-        'Minecraft PvP-сервер и всё вокруг него: сайт с магазином, страницы игроков, топы и турниры, админка, плагины и боты.',
+        'Мой Minecraft PvP-сервер. Дизайн и разработка: сайт с магазином и турнирами, админка, плагины и боты.',
       links: [
         { label: 'cisprac.xyz', url: 'https://www.cisprac.xyz' },
         { label: 'Код магазина', url: 'https://github.com/Hanosuko/cispractice-frontend' },
       ],
-      stack: ['Vue 3', 'TypeScript', 'Fastify', 'Prisma', 'Redis', 'Java', 'Docker'],
+      stack: ['Vue', 'TypeScript', 'Fastify', 'Prisma', 'Redis', 'Java', 'Docker'],
       sets: [
         {
           id: 'site',
@@ -73,7 +73,7 @@ export const portfolio = {
         {
           id: 'admin',
           label: 'Админка',
-          note: 'Данные выдуманы: ники, ID, почты, суммы и онлайн ненастоящие.',
+          note: 'Все данные в админке вымышленные.',
           screens: screens('admin', [
             ['dashboard', 'Сводка'],
             ['orders', 'Заказы'],
@@ -87,12 +87,12 @@ export const portfolio = {
       id: 'lxvecvlt',
       title: 'lxve cvlt',
       description:
-        'Неофициальный лендинг альбома huzzy b: ссылки на стриминги, тур и видео-оценка. Палитра и прошивка взяты с обложки.',
+        'Неофициальный лендинг альбома huzzy b: ссылки на стриминги и билеты, видео с оценкой. Дизайн и разработка мои, палитра и швы взяты с обложки.',
       links: [
         { label: 'lxvecvlt.com', url: 'https://lxvecvlt.com' },
         { label: 'Код', url: 'https://github.com/Hanosuko/lxvecvlt' },
       ],
-      stack: ['Vue 3', 'TypeScript', 'GSAP', 'Docker', 'nginx'],
+      stack: ['Vue', 'TypeScript', 'GSAP', 'Docker', 'nginx'],
       sets: [
         {
           id: 'site',
