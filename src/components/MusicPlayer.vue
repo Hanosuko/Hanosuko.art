@@ -267,7 +267,7 @@ onBeforeUnmount(() => {
     </header>
 
     <div class="player-progress" @click="seekFromEvent">
-      <div class="player-progress-fill" :style="{ width: `${progressPercent}%` }" />
+      <div class="player-progress-fill" :style="{ transform: `translateX(${progressPercent - 100}%)` }" />
     </div>
     <div class="player-time">
       <span>{{ formatTime(currentTime) }}</span>
@@ -375,7 +375,9 @@ onBeforeUnmount(() => {
   width: 3px;
   background: var(--color-accent);
   border-radius: 2px;
-  height: 30%;
+  height: 100%;
+  transform: scaleY(0.3);
+  transform-origin: bottom;
   opacity: 0.45;
   transition: opacity 0.3s ease;
 }
@@ -401,10 +403,10 @@ onBeforeUnmount(() => {
 @keyframes eq-bounce {
   0%,
   100% {
-    height: 25%;
+    transform: scaleY(0.25);
   }
   50% {
-    height: 100%;
+    transform: scaleY(1);
   }
 }
 
@@ -428,7 +430,8 @@ onBeforeUnmount(() => {
   height: 100%;
   background: var(--color-accent);
   border-radius: 9999px;
-  transition: width 0.1s linear;
+  /* Сдвиг вместо ширины: transform не пересчитывает раскладку страницы */
+  transition: transform 0.1s linear;
   pointer-events: none;
 }
 
