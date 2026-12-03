@@ -96,7 +96,21 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true })
 })
 
-app.listen(PORT, HOST, () => {
+const httpServer = app.listen(PORT, HOST, () => {
   console.log(`[link-profile-api] listening on ${HOST}:${PORT}`)
   void cistiers.warmUp()
 })
+
+// В контейнере node — процесс № 1, и без обработчика SIGTERM просто игнорируется:
+// Docker ждал 10 секунд и убивал процесс при каждом деплое
+const shutdown = () => {
+  httpServer.close(() => {
+    db.close()
+    process.exit(0)
+  })
+  httpServer.closeIdleConnections()
+  // Долгий запрос не должен задерживать остановку
+  setTimeout(() => process.exit(0), 3_000).unref()
+}
+process.once('SIGTERM', shutdown)
+process.once('SIGINT', shutdown)
