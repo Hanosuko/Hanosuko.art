@@ -33,10 +33,12 @@ const countViews = db.prepare('SELECT COUNT(*) AS total FROM views')
 
 const getTotal = () => Number(countViews.get().total)
 
+// Прокси (nginx, traefik) дописывает адрес посетителя в конец X-Forwarded-For. Начало списка присылает
+// сам посетитель: бери мы первый адрес — накрутить счётчик можно было бы выдуманными IP
 const getClientIp = (req) => {
   const forwarded = req.headers['x-forwarded-for']
   if (typeof forwarded === 'string' && forwarded.length > 0) {
-    return forwarded.split(',')[0].trim()
+    return forwarded.split(',').at(-1).trim()
   }
   return req.socket.remoteAddress ?? '0.0.0.0'
 }
