@@ -377,14 +377,27 @@ a:focus-visible {
   }
 }
 
+@media (min-width: 641px) {
+  /* Без переключателя «Сайт / Админка» первая вкладка встаёт ровно по краю кадра */
+  .tabs:first-child {
+    margin-left: -0.75rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .head {
+    flex-direction: column;
+  }
+
+  .about {
+    flex: none;
+  }
+}
+
 /* Телефон: кадр телефона под десктопным, стрелки по бокам от него — под большими пальцами */
 @media (max-width: 640px) {
   .project {
     padding: 1rem;
-  }
-
-  .about {
-    flex-basis: 100%;
   }
 
   .viewer {
