@@ -70,6 +70,7 @@ export const portfolio = {
             ['home', 'Главная'],
             ['shop', 'Магазин'],
             ['top', 'Топ игроков'],
+            ['account', 'Аккаунт'],
           ]),
         },
         {
