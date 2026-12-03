@@ -10,7 +10,7 @@ const imageUrl = computed(() => profile.background.imageUrl)
   <div class="background-root" aria-hidden="true">
     <div v-if="variant === 'gradient'" class="background-gradient" />
     <div v-else-if="variant === 'particles'" class="background-particles">
-      <span v-for="n in 40" :key="n" class="particle" :style="{ '--i': n }" />
+      <span v-for="n in 40" :key="n" class="particle" :style="{ '--i': n, left: `${(n * 137) % 100}%` }" />
     </div>
     <div
       v-else-if="variant === 'static' && imageUrl"
@@ -77,7 +77,6 @@ const imageUrl = computed(() => profile.background.imageUrl)
   border-radius: 50%;
   background: var(--color-accent);
   opacity: 0;
-  left: calc((var(--i) * 137) % 100 * 1%);
   top: 100%;
   animation: float-up 12s linear infinite;
   animation-delay: calc(var(--i) * -0.4s);
