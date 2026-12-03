@@ -76,9 +76,9 @@ const playCurrent = async (): Promise<void> => {
   if (!element) return
   try {
     await element.play()
-    isPlaying.value = true
-  } catch {
-    isPlaying.value = false
+  } catch (caught) {
+    // AbortError — просто переключили трек, не дождавшись этого
+    if (!(caught instanceof DOMException && caught.name === 'AbortError')) isPlaying.value = false
   }
 }
 
@@ -90,7 +90,6 @@ const togglePlay = (): void => {
     return
   }
   element.pause()
-  isPlaying.value = false
 }
 
 const next = (): void => {
@@ -131,6 +130,15 @@ const onLoadedMetadata = (): void => {
   const element = audioElement.value
   if (!element) return
   duration.value = Number.isFinite(element.duration) ? element.duration : 0
+}
+
+// Кнопка следует за самим аудио: паузу ставят и наушники, и медиаклавиши, и звонок на телефоне
+const onPlay = (): void => {
+  isPlaying.value = true
+}
+
+const onPause = (): void => {
+  isPlaying.value = false
 }
 
 const onEnded = (): void => {
@@ -196,7 +204,6 @@ onMounted(async () => {
 
   try {
     await element.play()
-    isPlaying.value = true
     return
   } catch {
     pendingAutoplay = true
@@ -230,6 +237,8 @@ onBeforeUnmount(() => {
       preload="metadata"
       @timeupdate="onTimeUpdate"
       @loadedmetadata="onLoadedMetadata"
+      @play="onPlay"
+      @pause="onPause"
       @ended="onEnded"
     />
 
