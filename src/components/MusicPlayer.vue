@@ -23,7 +23,6 @@ const playOrder = shallowRef<number[]>([])
 const orderPosition = ref(0)
 const volumeLevel = ref(settings.volume)
 const volumeOpen = ref(false)
-let pendingAutoplay = false
 let autoplayUnlock: (() => void) | null = null
 let shouldPlayOnSwitch = false
 
@@ -197,6 +196,13 @@ watch(tracks, (list) => {
   buildOrder()
 }, { flush: 'sync' })
 
+const removeUnlock = (): void => {
+  if (!autoplayUnlock) return
+  window.removeEventListener('click', autoplayUnlock)
+  window.removeEventListener('keydown', autoplayUnlock)
+  autoplayUnlock = null
+}
+
 onMounted(async () => {
   await load()
   if (!tracks.value.length) return
@@ -210,27 +216,26 @@ onMounted(async () => {
     await element.play()
     return
   } catch {
-    pendingAutoplay = true
+    // Браузер не даёт включить звук до действия посетителя — ждём клика по заставке
   }
 
+  // Именно click: касание (touchstart, pointerdown) разрешением на звук не считается.
+  // Не вышло — пробуем на следующем действии, получилось — больше не слушаем
   const unlock = (): void => {
-    if (!pendingAutoplay) return
-    pendingAutoplay = false
-    void playCurrent()
+    if (!element.paused) {
+      removeUnlock()
+      return
+    }
+    element.play().then(removeUnlock, () => undefined)
   }
   autoplayUnlock = unlock
-  window.addEventListener('pointerdown', unlock, { once: true, passive: true })
-  window.addEventListener('keydown', unlock, { once: true })
-  window.addEventListener('touchstart', unlock, { once: true, passive: true })
+  window.addEventListener('click', unlock)
+  window.addEventListener('keydown', unlock)
 })
 
 onBeforeUnmount(() => {
   audioElement.value?.pause()
-  if (autoplayUnlock) {
-    window.removeEventListener('pointerdown', autoplayUnlock)
-    window.removeEventListener('keydown', autoplayUnlock)
-    window.removeEventListener('touchstart', autoplayUnlock)
-  }
+  removeUnlock()
 })
 </script>
 
