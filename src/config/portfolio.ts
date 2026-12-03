@@ -119,16 +119,17 @@ export const portfolio = {
     { title: 'Видео', items: ['After Effects', 'Sony Vegas', 'CapCut'] },
   ],
 
-  // 👇 ОПЫТ. about — что это за место; нет period — даты не показываются
+  // 👇 ОПЫТ. about — что это за место; нет period, role или url — их просто не видно
   experience: [
     { name: 'CISPractice', about: 'Minecraft PvP-сервер', role: 'Owner', url: 'https://www.cisprac.xyz' },
-    { name: 'CISTiers', about: 'Тирлист Minecraft PvP', role: 'Network Admin', period: '2024–2026', url: 'https://cistiers.com' },
+    { name: 'CISTiers', about: 'Тирлист Minecraft PvP', role: 'Network Admin, UI/UX Designer', period: '2024–2026', url: 'https://cistiers.com' },
     // На triada.gg теперь посторонний сайт, поэтому ссылка — на feelz.gg
     { name: 'triada.gg (feelz.gg)', about: 'Minecraft PvP-сервер', role: 'Admin / Owner', period: '2024–2025', url: 'https://feelz.gg' },
     { name: 'SeasonWorld', about: 'Minecraft-сервер', role: 'UI Designer', period: '2025', url: 'https://t.me/SeasonWorld' },
     { name: 'WellMine.fun', about: 'Minecraft-сервер', role: 'Admin', url: 'https://wellmine.fun' },
     { name: 'Edité', about: 'Студия контента и дизайна', role: 'Admin', url: 'https://t.me/edite_notes' },
-  ] as Array<{ name: string; about: string; role: string; period?: string; url: string }>,
+    { name: 'Прочее', about: 'Фриланс и много небольших проектов' },
+  ] as Array<{ name: string; about: string; role?: string; period?: string; url?: string }>,
 
   openSource: [
     { name: 'Hanosuko.art', text: 'Код этого сайта', url: 'https://github.com/Hanosuko/Hanosuko.art' },

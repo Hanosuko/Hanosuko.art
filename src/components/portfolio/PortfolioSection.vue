@@ -27,9 +27,10 @@ import ProjectShowcase from './ProjectShowcase.vue'
         <h3>Опыт</h3>
         <ul class="rows">
           <li v-for="job in portfolio.experience" :key="job.name" class="row job">
-            <a :href="job.url" target="_blank" rel="noopener noreferrer">
+            <a v-if="job.url" :href="job.url" target="_blank" rel="noopener noreferrer">
               {{ job.name }}<ArrowUpRight :size="14" aria-hidden="true" />
             </a>
+            <span v-else class="name">{{ job.name }}</span>
             <span class="role">{{ job.role }}</span>
             <span class="muted">{{ job.about }}</span>
             <span v-if="job.period" class="muted period">{{ job.period }}</span>
@@ -138,6 +139,7 @@ dd {
 }
 
 .job a,
+.job .name,
 .repos a {
   justify-self: start;
   font-weight: 700;
@@ -208,6 +210,11 @@ a:focus-visible {
 @media (max-width: 640px) {
   .tile {
     padding: 1rem;
+  }
+
+  /* Длинная роль переносится сама, а не сжимает название места */
+  .role {
+    max-width: 15ch;
   }
 }
 </style>
