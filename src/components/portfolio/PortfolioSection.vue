@@ -39,7 +39,7 @@ const telegram = profile.social.find((link) => link.kind === 'telegram')
         <ul class="rows">
           <li v-for="job in portfolio.experience" :key="job.name" class="row job">
             <a :href="job.url" target="_blank" rel="noopener noreferrer">
-              {{ job.name }} <ArrowUpRight :size="14" aria-hidden="true" />
+              {{ job.name }}<ArrowUpRight :size="14" aria-hidden="true" />
             </a>
             <span class="role">{{ job.role }}</span>
             <span class="muted">{{ job.about }}</span>
@@ -54,7 +54,7 @@ const telegram = profile.social.find((link) => link.kind === 'telegram')
       <ul class="repos">
         <li v-for="repo in portfolio.openSource" :key="repo.name">
           <a :href="repo.url" target="_blank" rel="noopener noreferrer">
-            {{ repo.name }} <ArrowUpRight :size="14" aria-hidden="true" />
+            {{ repo.name }}<ArrowUpRight :size="14" aria-hidden="true" />
           </a>
           <span class="muted">{{ repo.text }}</span>
         </li>
@@ -184,17 +184,16 @@ h2 {
 
 .job a,
 .repos a {
-  display: inline-flex;
-  align-items: center;
   justify-self: start;
-  gap: 0.35rem;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 
 .job svg,
 .repos svg {
-  flex: none;
+  display: inline;
+  /* Ширина в строке — ноль: стрелка не уезжает одна на новую строку, а встаёт в зазор колонок */
+  margin: 0 calc(-14px - 0.35rem) 0 0.35rem;
   color: var(--color-text-muted);
 }
 
@@ -242,7 +241,7 @@ a:focus-visible {
   }
 
   .repos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, auto);
   }
 }
 
