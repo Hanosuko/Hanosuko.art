@@ -91,7 +91,7 @@ export const portfolio = {
       id: 'lxvecvlt',
       title: 'lxve cvlt',
       description:
-        'Неофициальный лендинг альбома huzzy b: ссылки на стриминги и билеты, видео с оценкой. Дизайн и разработка мои, палитра и швы взяты с обложки.',
+        'Лендинг альбома lxvecvlt автора huzzy b: ссылки на стриминги и билеты, разбор РисаЗаТворчество. Дизайн и разработка мои, палитра и швы взяты с обложки.',
       links: [
         { label: 'lxvecvlt.com', url: 'https://lxvecvlt.com' },
         { label: 'Код', url: 'https://github.com/Hanosuko/lxvecvlt' },
