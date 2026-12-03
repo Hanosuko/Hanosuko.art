@@ -113,7 +113,7 @@ export const portfolio = {
   experience: [
     { name: 'CISPractice', role: 'Owner', url: 'https://www.cisprac.xyz' },
     { name: 'CISTiers', role: 'Network Admin', period: '2024–2026', url: 'https://cistiers.com' },
-    { name: 'triada.gg (feelz.gg)', role: 'Admin / Owner', period: '2024–2025', url: 'https://triada.gg' },
+    { name: 'triada.gg (feelz.gg)', role: 'Admin / Owner', period: '2024–2025', url: 'https://feelz.gg' },
     { name: 'SeasonWorld', role: 'UI Designer', period: '2025', url: 'https://t.me/SeasonWorld' },
     { name: 'WellMine.fun', role: 'Admin', url: 'https://wellmine.fun' },
     { name: 'Edité', role: 'Admin', url: 'https://t.me/edite_notes' },
