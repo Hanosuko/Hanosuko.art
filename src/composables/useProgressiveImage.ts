@@ -14,13 +14,14 @@ export function useProgressiveImage(source: () => ProgressiveSource | null) {
   const animatedReady = ref<string | null>(null)
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+  // Следим за адресом, а не за объектом: обновление статуса Discord создаёт новый объект
+  // с теми же картинками, и анимация каждый раз сбрасывалась бы на статичный кадр
   watch(
-    source,
-    (value) => {
+    () => source()?.animated,
+    (target) => {
       animatedReady.value = null
-      const target = value?.animated
       if (!target || reduceMotion) return
-      void pickAnimated({ src: target, fallbackSrc: value?.animatedFallback }).then((url) => {
+      void pickAnimated({ src: target, fallbackSrc: source()?.animatedFallback }).then((url) => {
         const image = new Image()
         image.onload = () => {
           if (source()?.animated === target) animatedReady.value = url
