@@ -4,16 +4,21 @@
 
 const CONFIG_URL = 'https://cistiers.com/api/config'
 // Дамп с пиками: в peak_tiers есть только киты, где лучший тир выше текущего
-const DUMP_URL = 'https://cdn.cistiers.com/api/dump-with-peaks.json'
+// Основной CDN временами не принимает соединения, дальше — зеркала из config.tiertagger.dump_with_peaks_urls
+const DUMP_URLS = [
+  'https://cdn.cistiers.com/api/dump-with-peaks.json',
+  'https://gcore-cdn.cistiers.com/api/dump-with-peaks.json',
+  'https://cistiers.com/api/dump-with-peaks',
+]
 const CACHE_TTL_MS = 60 * 60 * 1000
 const USERNAME_RE = /^[A-Za-z0-9_.]{2,32}$/
 
 // CISTiers блокирует безымянные User-Agent и просит указать проект и контакт
 export const DEFAULT_USER_AGENT = 'link-profile/1.0 (+https://github.com/Hanosuko/Hanosuko.art)'
 
-// CDN CISTiers иногда не отвечает на первое соединение — одна повторная попытка
-const getJson = async (url, userAgent, attempts = 2) => {
-  for (let attempt = 1; ; attempt++) {
+// Адреса пробуются по очереди, ошибка — только если не ответил ни один
+const getJson = async (urls, userAgent) => {
+  for (const [index, url] of urls.entries()) {
     try {
       const response = await fetch(url, {
         headers: { accept: 'application/json', 'user-agent': userAgent },
@@ -22,7 +27,7 @@ const getJson = async (url, userAgent, attempts = 2) => {
       if (!response.ok) throw new Error(`${url} responded ${response.status}`)
       return await response.json()
     } catch (error) {
-      if (attempt >= attempts) throw error
+      if (index === urls.length - 1) throw error
     }
   }
 }
@@ -67,7 +72,7 @@ export const createCistiersClient = ({ userAgent = DEFAULT_USER_AGENT } = {}) =>
   let pending = null
 
   const refresh = () => {
-    pending ??= Promise.all([getJson(CONFIG_URL, userAgent), getJson(DUMP_URL, userAgent)])
+    pending ??= Promise.all([getJson([CONFIG_URL, CONFIG_URL], userAgent), getJson(DUMP_URLS, userAgent)])
       .then(([config, dump]) => (snapshot = buildSnapshot(config, dump)))
       .finally(() => {
         pending = null

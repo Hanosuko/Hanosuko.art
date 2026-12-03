@@ -177,7 +177,7 @@ curl -o src/assets/discord/clan-badge.png          "$C/clan-badges/<primary_guil
 
 **CISTiers** — у его [публичного API](https://cistiers.com/docs) нет CORS, поэтому браузер обращается к нашему прокси `GET /api/cistiers?username=...` (`server/cistiers.js`):
 
-- скачивает `https://cistiers.com/api/config` (киты, цвета, иконки, очки за тир) и дамп игроков с текущими и пиковыми тирами с CDN `https://cdn.cistiers.com/api/dump-with-peaks.json`
+- скачивает `https://cistiers.com/api/config` (киты, цвета, иконки, очки за тир) и дамп игроков с текущими и пиковыми тирами с CDN `https://cdn.cistiers.com/api/dump-with-peaks.json`; если CDN не отвечает — с официальных зеркал
 - кэширует оба на час, как просит их `cache-control`; устаревший снимок отдаётся сразу, пока свежий загружается в фоне
 - считает очки и общее место среди всех игроков
 - в продакшене работает в `server/`, в `npm run dev` / `npm run preview` тот же модуль обслуживает Vite
