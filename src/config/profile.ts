@@ -179,7 +179,8 @@ export const profile: Profile = {
     autoplay: true,
   },
 
-  // 👇 БЛОК MYTIERS: тиры, ранг и скин тянутся напрямую из https://mytiers.ru/api.
+  // 👇 БЛОК MYTIERS: тиры, ранг и скин из https://mytiers.ru/api — через кеш нашего бэкенда (/api/mytiers),
+  // поэтому при падении mytiers.ru видны последние известные тиры. Сменил ник — поменяй и MYTIERS_USERNAME на сервере.
   // Меняй username на свой ник на mytiers.ru. Список китов берётся с сайта, а иконки лежат в проекте:
   // src/assets/tiers/mytiers/<slug кита>.svg (новый кит без файла получит иконку с сайта)
   mytiers: {

@@ -32,6 +32,8 @@ if (cistiers) {
 }
 
 const activeId = ref<TierSource>(tabs[0].id)
+// Человек сам выбрал вкладку — больше не переключаем за него
+let pickedByUser = false
 const active = computed(() => tabs.find((tab) => tab.id === activeId.value) ?? tabs[0])
 
 // Шаблон разворачивает только ref верхнего уровня — поэтому отдельные computed
@@ -49,7 +51,16 @@ watch(
 )
 
 const selectTab = (id: TierSource): void => {
+  pickedByUser = true
   activeId.value = id
+}
+
+// MyTiers не ответил ни через наш сервер, ни напрямую — открываем CISTiers, а не ошибку
+const fallback = tabs.find((tab) => tab.id === 'cistiers')
+if (fallback) {
+  watch(tabs[0].error, (failed) => {
+    if (failed && !pickedByUser && activeId.value === tabs[0].id) activeId.value = fallback.id
+  })
 }
 
 // Стрелки влево/вправо переключают вкладки, как в обычном tablist
@@ -89,8 +100,9 @@ window.addEventListener('scroll', hideTip, { capture: true, passive: true })
 onBeforeUnmount(() => window.removeEventListener('scroll', hideTip, { capture: true }))
 
 const nickname = computed(() => tierProfile.value?.nickname ?? mytiers.username)
-// Рендер скина по нику — один и тот же для обеих вкладок
-const skinHref = new URL(`/api/avatar/${encodeURIComponent(mytiers.username)}?s=256`, mytiers.siteUrl).href
+// Рендер скина по нику — один и тот же для обеих вкладок. Сначала из кеша нашего сервера, затем с mytiers.ru
+const skinHref = `/api/mytiers/avatar?username=${encodeURIComponent(mytiers.username)}`
+const skinDirect = new URL(`/api/avatar/${encodeURIComponent(mytiers.username)}?s=256`, mytiers.siteUrl).href
 // Ставим адрес только после события load: иначе зависший mytiers.ru держал бы загрузку всей страницы
 // (loading="lazy" спасает в Chrome, но не в Safari)
 const skinUrl = ref<string | null>(null)
@@ -110,12 +122,31 @@ const tilePeak = (kit: KitTier): string | null => (activeId.value === 'cistiers'
 const hideBrokenImage = (event: Event): void => {
   ;(event.target as HTMLImageElement).style.visibility = 'hidden'
 }
+
+// Кеш нашего сервера пуст — пробуем mytiers.ru, но не дольше 8 секунд: зависший сайт не ответит
+// и ошибкой, а битая картинка с подписью смотрится хуже пустого кружка
+let skinTimer: ReturnType<typeof setTimeout> | undefined
+const onSkinError = (): void => {
+  if (skinUrl.value !== skinHref) {
+    skinUrl.value = null
+    return
+  }
+  skinUrl.value = skinDirect
+  skinTimer = setTimeout(() => {
+    if (!skinLoaded) skinUrl.value = null
+  }, 8_000)
+}
+let skinLoaded = false
+const onSkinLoad = (): void => {
+  skinLoaded = true
+}
+onBeforeUnmount(() => clearTimeout(skinTimer))
 </script>
 
 <template>
   <section class="mytiers glass-card" :class="`is-${activeId}`" aria-label="Minecraft tiers">
     <div class="mt-banner" aria-hidden="true">
-      <img v-if="skinUrl" class="mt-banner-img" :src="skinUrl" alt="" @error="hideBrokenImage" />
+      <img v-if="skinUrl" class="mt-banner-img" :src="skinUrl" alt="" @load="onSkinLoad" @error="onSkinError" />
     </div>
 
     <div class="mt-tabs" role="tablist" aria-label="Tier list" @keydown="onTabsKeydown">
@@ -138,7 +169,7 @@ const hideBrokenImage = (event: Event): void => {
     </div>
 
     <div class="mt-avatar-wrap">
-      <img v-if="skinUrl" class="mt-avatar" :src="skinUrl" :alt="nickname" decoding="async" @error="hideBrokenImage" />
+      <img v-if="skinUrl" class="mt-avatar" :src="skinUrl" :alt="nickname" decoding="async" @load="onSkinLoad" @error="onSkinError" />
     </div>
 
     <div id="mt-tabpanel" class="mt-panel" role="tabpanel" :aria-label="active.label">

@@ -7,16 +7,25 @@ import { localKitIcon, parseTier, sortByPoints, tierColor, tierLabel, tierPoints
 // Сайт завис — через 10 секунд показываем кнопку retry, а не вечную загрузку
 const TIMEOUT_MS = 10_000
 
-const getJson = async <T>(url: string): Promise<T> => {
+const getJson = async <T>(url: string, timeout = TIMEOUT_MS): Promise<T> => {
   const response = await fetch(url, {
     headers: { accept: 'application/json' },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeout),
   })
   if (!response.ok) throw new Error(`${url} responded ${response.status}`)
   return (await response.json()) as T
 }
 
-// MyTiers отдаёт CORS, поэтому данные берутся прямо из браузера
+// Сначала наш сервер (/api/mytiers): он помнит последний удачный ответ и выручает, когда mytiers.ru лежит.
+// Не ответил он — идём на mytiers.ru напрямую: MyTiers отдаёт CORS
+const viaProxy = async <T>(kind: 'player' | 'guilds', username: string, direct: string): Promise<T> => {
+  try {
+    return await getJson<T>(`/api/mytiers/${kind}?username=${encodeURIComponent(username)}`, 8_000)
+  } catch {
+    return getJson<T>(direct)
+  }
+}
+
 export function useMyTiers(settings: MyTiersSettings): TierSourceState {
   const player = shallowRef<MyTiersPlayer | null>(null)
   const guilds = shallowRef<MyTiersGuild[]>([])
@@ -64,8 +73,8 @@ export function useMyTiers(settings: MyTiersSettings): TierSourceState {
     try {
       const api = new URL('/api/', settings.siteUrl)
       const [playerPayload, guildsPayload] = await Promise.all([
-        getJson<MyTiersPlayer>(new URL(`players/${encodeURIComponent(settings.username)}`, api).href),
-        getJson<MyTiersGuildsResponse>(new URL('guilds', api).href),
+        viaProxy<MyTiersPlayer>('player', settings.username, new URL(`players/${encodeURIComponent(settings.username)}`, api).href),
+        viaProxy<MyTiersGuildsResponse>('guilds', settings.username, new URL('guilds', api).href),
       ])
       guilds.value = [...guildsPayload.guilds].sort((a, b) => a.sort_order - b.sort_order)
       player.value = playerPayload
