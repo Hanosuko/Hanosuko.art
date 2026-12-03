@@ -123,29 +123,16 @@ const renderOgImage = async (root: string): Promise<Buffer> => {
 const escapeHtml = (value: string): string =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-interface PageMeta {
-  path: string
-  title: string
-  description: string
-}
-
-const homeMeta: PageMeta = { path: '/', title: identity.nickname, description: identity.bio.split('\n').join(' · ') }
-// 👇 Превью ссылки на портфолио (картинка общая с главной)
-const portfolioMeta: PageMeta = {
-  path: '/portfolio/',
-  title: `${identity.nickname} — портфолио`,
-  description: 'Fullstack-разработка, UI/UX, серверы, 3D и видео: проекты, опыт и стек',
-}
-
-const metaTags = ({ path: pagePath, title, description }: PageMeta): HtmlTagDescriptor[] => {
-  const url = new URL(pagePath, identity.siteUrl).href
+const metaTags = (): HtmlTagDescriptor[] => {
+  const description = identity.bio.split('\n').join(' · ')
+  const url = new URL('/', identity.siteUrl).href
   const image = new URL(`/${OG_FILE}`, identity.siteUrl).href
   const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: 'meta', attrs, injectTo: 'head' })
   return [
     meta({ name: 'description', content: description }),
     meta({ property: 'og:type', content: 'profile' }),
     meta({ property: 'og:site_name', content: identity.nickname }),
-    meta({ property: 'og:title', content: title }),
+    meta({ property: 'og:title', content: identity.nickname }),
     meta({ property: 'og:description', content: description }),
     meta({ property: 'og:url', content: url }),
     meta({ property: 'og:image', content: image }),
@@ -153,7 +140,7 @@ const metaTags = ({ path: pagePath, title, description }: PageMeta): HtmlTagDesc
     meta({ property: 'og:image:height', content: String(HEIGHT) }),
     meta({ property: 'og:image:alt', content: `${identity.nickname} — ${description}` }),
     meta({ name: 'twitter:card', content: 'summary_large_image' }),
-    meta({ name: 'twitter:title', content: title }),
+    meta({ name: 'twitter:title', content: identity.nickname }),
     meta({ name: 'twitter:description', content: description }),
     meta({ name: 'twitter:image', content: image }),
   ]
@@ -169,11 +156,10 @@ export const ogImagePlugin = (): Plugin => {
     configResolved(config) {
       root = config.root
     },
-    transformIndexHtml(html, context) {
-      const page = context.path.startsWith('/portfolio/') ? portfolioMeta : homeMeta
+    transformIndexHtml(html) {
       return {
-        html: html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(page.title)}</title>`),
-        tags: metaTags(page),
+        html: html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(identity.nickname)}</title>`),
+        tags: metaTags(),
       }
     },
     // В dev картинку можно посмотреть по адресу /og.png
