@@ -4,6 +4,9 @@ import type { CistiersSettings } from '@/types/profile'
 import type { KitTier, TierProfile, TierSourceState, UnrankedKit } from '@/types/tiers'
 import { localKitIcon, parseTier, tierColor } from '@/utils/tiers'
 
+// Первый запрос после запуска сервера ждёт скачивания дампа, поэтому запас больше обычного
+const TIMEOUT_MS = 30_000
+
 // CISTiers не отдаёт CORS, поэтому данные идут через наш прокси /api/cistiers (server/cistiers.js)
 export function useCistiers(settings: CistiersSettings): TierSourceState {
   const data = shallowRef<CistiersProfileResponse | null>(null)
@@ -38,7 +41,10 @@ export function useCistiers(settings: CistiersSettings): TierSourceState {
     error.value = null
     try {
       const url = `${settings.apiUrl}?username=${encodeURIComponent(settings.username)}`
-      const response = await fetch(url, { headers: { accept: 'application/json' } })
+      const response = await fetch(url, {
+        headers: { accept: 'application/json' },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      })
       if (!response.ok) throw new Error(`cistiers proxy responded ${response.status}`)
       data.value = (await response.json()) as CistiersProfileResponse
     } catch (caught) {

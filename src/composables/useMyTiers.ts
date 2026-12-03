@@ -4,8 +4,14 @@ import type { MyTiersSettings } from '@/types/profile'
 import type { KitTier, TierProfile, TierSourceState, UnrankedKit } from '@/types/tiers'
 import { localKitIcon, parseTier, sortByPoints, tierColor, tierLabel, tierPoints } from '@/utils/tiers'
 
+// Сайт завис — через 10 секунд показываем кнопку retry, а не вечную загрузку
+const TIMEOUT_MS = 10_000
+
 const getJson = async <T>(url: string): Promise<T> => {
-  const response = await fetch(url, { headers: { accept: 'application/json' } })
+  const response = await fetch(url, {
+    headers: { accept: 'application/json' },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
   if (!response.ok) throw new Error(`${url} responded ${response.status}`)
   return (await response.json()) as T
 }
