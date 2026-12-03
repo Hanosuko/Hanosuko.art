@@ -167,11 +167,13 @@ curl -o src/assets/discord/clan-badge.png          "$C/clan-badges/<primary_guil
 
 У карточки тиров две вкладки. По умолчанию открыта MyTiers; CISTiers загружается, когда её вкладку открывают впервые. Уберите `profile.cistiers`, чтобы осталась только MyTiers.
 
-**MyTiers** — загружается прямо из браузера, API отдаёт `Access-Control-Allow-Origin: *`:
+**MyTiers** — берётся с трёх адресов mytiers.ru:
 
 - `GET https://mytiers.ru/api/players/{nickname}` — ранг, очки, текущий и пиковый тир по каждому киту
 - `GET https://mytiers.ru/api/guilds` — список китов и их порядок
 - `https://mytiers.ru/api/avatar/{nickname}?s=256` — рендер скина для аватара и баннера (используется обеими вкладками)
+
+Браузер сначала спрашивает наш бэкенд: `GET /api/mytiers/player`, `/api/mytiers/guilds` и `/api/mytiers/avatar` с `?username=` (`server/mytiers.js`). Бэкенд хранит последний удачный ответ в SQLite (таблица `upstream_cache` рядом с просмотрами) и, когда mytiers.ru лежит, отдаёт его с заголовком `x-cache: stale`. Свежесть — 5 минут для игрока и час для китов и скина; устаревший ответ отдаётся сразу, а свежий подтягивается в фоне. Если бэкенд не ответил, браузер идёт на mytiers.ru напрямую (у MyTiers есть CORS). Не получилось и так — карточка сама открывает вкладку CISTiers, а скин прячется через 8 секунд вместо битой картинки. Проксируется только один ник: `MYTIERS_USERNAME`, по умолчанию тот, что в `server/mytiers.js`. В dev и preview на эти маршруты отвечает сам Vite, кеш у него только в памяти.
 
 Новые киты, добавленные на MyTiers, появляются автоматически. Цвета плиток для китов задаются в `profile.mytiers.kitColors` (ключ — slug кита); киты без цвета берут цвет тира.
 
@@ -301,8 +303,9 @@ cwebp -q 80 -m 6 -metadata none -resize 0 1440 photo.jpg -o src/assets/photos/ph
 - `GET /api/views`
 - `POST /api/views`
 - `GET /api/cistiers?username=...`
+- `GET /api/mytiers/player|guilds|avatar?username=...`
 
-Просмотры хранятся в SQLite через `better-sqlite3`.
+Просмотры и последние удачные ответы MyTiers хранятся в SQLite через `better-sqlite3`.
 
 Запуск бэкенда локально:
 

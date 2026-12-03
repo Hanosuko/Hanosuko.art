@@ -131,6 +131,7 @@ systemctl start link-profile-api
 curl -i https://example.com/api/health
 curl -i -X POST https://example.com/api/views
 curl -i "https://example.com/api/cistiers?username=YourNick"
+curl -i "https://example.com/api/mytiers/player?username=YourNick"
 curl -i https://example.com/api/server
 curl -i "https://example.com/api/discord/user?id=YourDiscordId"
 curl -I https://example.com/og.png
