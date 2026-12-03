@@ -44,10 +44,6 @@ const screens = (folder: string, list: Array<[file: string, title: string]>): Sc
   }))
 
 export const portfolio = {
-  headline: 'Делаю сайты и серверы: от макета до запуска',
-  intro:
-    'Собираю интерфейсы в Figma, пишу фронтенд и бэкенд, настраиваю серверы и сеть. Ещё моделирую в Blender, монтирую видео и рисую.',
-
   projects: [
     {
       id: 'cisprac',

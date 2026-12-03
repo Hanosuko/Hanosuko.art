@@ -1,25 +1,14 @@
 <script setup lang="ts">
 // Портфолио под плитками главной. Тексты и списки — в src/config/portfolio.ts
-import { ArrowUpRight, Send } from 'lucide-vue-next'
+import { ArrowUpRight } from 'lucide-vue-next'
 import { portfolio } from '@/config/portfolio'
-import { profile } from '@/config/profile'
 import ProjectShowcase from './ProjectShowcase.vue'
-
-// Адрес один на весь сайт: profile.ts → social
-const telegram = profile.social.find((link) => link.kind === 'telegram')
 </script>
 
 <template>
   <section id="portfolio" class="portfolio" lang="ru" aria-labelledby="portfolio-title">
-    <header class="tile glass-card intro">
-      <div>
-        <h2 id="portfolio-title">{{ portfolio.headline }}</h2>
-        <p>{{ portfolio.intro }}</p>
-      </div>
-      <a v-if="telegram" class="contact" :href="telegram.url" target="_blank" rel="noopener noreferrer">
-        <Send :size="16" aria-hidden="true" /> Написать в Telegram
-      </a>
-    </header>
+    <!-- Виден только программам чтения с экрана: на странице блок начинается сразу с проектов -->
+    <h2 id="portfolio-title" class="visually-hidden">Портфолио</h2>
 
     <ProjectShowcase v-for="project in portfolio.projects" :key="project.id" :project="project" />
 
@@ -89,7 +78,6 @@ const telegram = profile.social.find((link) => link.kind === 'telegram')
   border-radius: 1.5rem;
 }
 
-h2,
 h3,
 p,
 ul,
@@ -100,46 +88,13 @@ dd {
   list-style: none;
 }
 
-.intro {
-  flex-flow: row wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-}
-
-.intro > div {
-  flex: 1 1 26rem;
-  min-width: 0;
-}
-
-h2 {
-  margin-bottom: 0.6rem;
-  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
-  font-weight: 700;
-  line-height: 1.3;
-  text-wrap: balance;
-}
-
-.intro p {
-  max-width: 46rem;
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.contact {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  min-height: 2.75rem;
-  padding: 0 1.1rem;
-  border-radius: 0.85rem;
-  background: var(--color-text);
-  color: var(--color-background);
-  font-weight: 700;
-  transition: opacity 0.2s ease;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Как заголовки плиток My Server и My Setup */
@@ -214,15 +169,8 @@ a:focus-visible {
   border-radius: 0.25rem;
 }
 
-.contact:focus-visible {
-  border-radius: 0.85rem;
-}
 
 @media (hover: hover) {
-  .contact:hover {
-    opacity: 0.85;
-  }
-
   .job a:hover,
   .repos a:hover {
     text-decoration: underline;
@@ -260,16 +208,6 @@ a:focus-visible {
 @media (max-width: 640px) {
   .tile {
     padding: 1rem;
-  }
-
-  .contact {
-    flex: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contact {
-    transition: none;
   }
 }
 </style>
