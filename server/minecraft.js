@@ -70,8 +70,16 @@ const ping = (address, host, port) =>
       reject(error)
     }
 
-    socket.setTimeout(TIMEOUT_MS, () => fail(new Error(`${address} did not answer in ${TIMEOUT_MS} ms`)))
+    // Общий срок на весь пинг: socket.setTimeout считает только тишину, и сервер,
+    // который шлёт по байту в секунду, держал бы запрос вечно
+    const timer = setTimeout(() => fail(new Error(`${address} did not answer in ${TIMEOUT_MS} ms`)), TIMEOUT_MS)
     socket.once('error', fail)
+    // Сервер закрыл соединение, не ответив (перезапуск, защита от ботов), — ошибки при этом нет,
+    // только close. После успешного ответа этот reject уже ничего не меняет
+    socket.once('close', () => {
+      clearTimeout(timer)
+      reject(new Error(`${address} closed the connection without an answer`))
+    })
 
     socket.connect(port, host, () => {
       const portBytes = Buffer.alloc(2)
