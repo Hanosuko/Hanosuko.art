@@ -66,6 +66,14 @@ const advance = (delta: number): void => {
     currentIndex.value = fresh[0] ?? 0
     return
   }
+  // Трек один — переключать не на что, играем его сначала
+  if (length === 1) {
+    const element = audioElement.value
+    if (element) element.currentTime = 0
+    shouldPlayOnSwitch = false
+    void playCurrent()
+    return
+  }
   orderPosition.value = (nextPosition + length) % length
   currentIndex.value = playOrder.value[orderPosition.value] ?? 0
 }
