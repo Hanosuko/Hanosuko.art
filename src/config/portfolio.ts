@@ -11,8 +11,6 @@ export interface Screen {
 export interface ScreenSet {
   id: string
   label: string
-  /** Адрес в строке нарисованного браузера */
-  address: string
   note?: string
   screens: Screen[]
 }
@@ -20,9 +18,8 @@ export interface ScreenSet {
 export interface Project {
   id: string
   title: string
-  role: string
   description: string
-  url: string
+  links: Array<{ label: string; url: string }>
   stack: string[]
   sets: ScreenSet[]
 }
@@ -55,16 +52,17 @@ export const portfolio = {
     {
       id: 'cisprac',
       title: 'CISPractice',
-      role: 'Владелец, разработка и дизайн',
       description:
         'Minecraft PvP-сервер и всё вокруг него: сайт с магазином, страницы игроков, топы и турниры, админка, плагины и боты.',
-      url: 'https://www.cisprac.xyz',
+      links: [
+        { label: 'cisprac.xyz', url: 'https://www.cisprac.xyz' },
+        { label: 'Код магазина', url: 'https://github.com/Hanosuko/cispractice-frontend' },
+      ],
       stack: ['Vue 3', 'TypeScript', 'Fastify', 'Prisma', 'Redis', 'Java', 'Docker'],
       sets: [
         {
           id: 'site',
           label: 'Сайт',
-          address: 'www.cisprac.xyz',
           screens: screens('cisprac', [
             ['home', 'Главная'],
             ['modes', 'Режимы'],
@@ -75,7 +73,6 @@ export const portfolio = {
         {
           id: 'admin',
           label: 'Админка',
-          address: 'www.cisprac.xyz/admin',
           note: 'Данные выдуманы: ники, ID, почты, суммы и онлайн ненастоящие.',
           screens: screens('admin', [
             ['dashboard', 'Сводка'],
@@ -89,16 +86,17 @@ export const portfolio = {
     {
       id: 'lxvecvlt',
       title: 'lxve cvlt',
-      role: 'Дизайн и разработка',
       description:
         'Неофициальный лендинг альбома huzzy b: ссылки на стриминги, тур и видео-оценка. Палитра и прошивка взяты с обложки.',
-      url: 'https://lxvecvlt.com',
+      links: [
+        { label: 'lxvecvlt.com', url: 'https://lxvecvlt.com' },
+        { label: 'Код', url: 'https://github.com/Hanosuko/lxvecvlt' },
+      ],
       stack: ['Vue 3', 'TypeScript', 'GSAP', 'Docker', 'nginx'],
       sets: [
         {
           id: 'site',
           label: 'Сайт',
-          address: 'lxvecvlt.com',
           screens: screens('lxvecvlt', [
             ['home', 'Обложка'],
             ['tour', 'Тур'],
@@ -130,9 +128,7 @@ export const portfolio = {
   ],
 
   openSource: [
-    { name: 'cispractice-frontend', text: 'Открытая версия магазина CISPractice с демо-оплатой', stack: 'Vue, TypeScript', url: 'https://github.com/Hanosuko/cispractice-frontend' },
     { name: 'Hanosuko.art', text: 'Мой сайт-визитка, можно взять как шаблон', stack: 'Vue, Node.js', url: 'https://github.com/Hanosuko/Hanosuko.art' },
-    { name: 'lxvecvlt', text: 'Исходники лендинга альбома', stack: 'Vue, TypeScript', url: 'https://github.com/Hanosuko/lxvecvlt' },
     { name: 'tick-phase-minecraft', text: 'Фаза тиков в Minecraft: модели, данные и тест к видео', stack: 'Python', url: 'https://github.com/Hanosuko/tick-phase-minecraft' },
     { name: 'dedsec-glitch-converter', text: 'Конвертер фото и видео в 1-битный глитч', stack: 'Python', url: 'https://github.com/Hanosuko/dedsec-glitch-converter' },
   ],
