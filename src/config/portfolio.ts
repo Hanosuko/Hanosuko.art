@@ -57,7 +57,7 @@ export const portfolio = {
       id: 'cisprac',
       title: 'CISPractice',
       description:
-        'Мой Minecraft PvP-сервер. Дизайн и разработка: сайт с магазином и турнирами, админка, плагины и боты.',
+        'Мой Minecraft PvP-сервер. Дизайн и разработка: сайт с магазином, лидерборд, админка, боты и плагины (author Gaf1k).',
       links: [
         { label: 'cisprac.xyz', url: 'https://www.cisprac.xyz' },
       ],
