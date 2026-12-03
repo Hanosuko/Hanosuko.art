@@ -14,15 +14,6 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-  build: {
-    rollupOptions: {
-      // Две страницы: визитка (/) и портфолио (/portfolio/) — каждая грузит только свой код
-      input: {
-        main: fileURLToPath(new URL('./index.html', import.meta.url)),
-        portfolio: fileURLToPath(new URL('./portfolio/index.html', import.meta.url)),
-      },
-    },
-  },
   server: {
     port: 5173,
     proxy: {

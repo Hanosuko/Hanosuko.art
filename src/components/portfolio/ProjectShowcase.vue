@@ -5,7 +5,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-vue-next'
 import type { Project } from '@/config/portfolio'
 
-const props = defineProps<{ project: Project; eager?: boolean }>()
+const props = defineProps<{ project: Project }>()
 
 const setIndex = ref(0)
 const index = ref(0)
@@ -56,7 +56,7 @@ const onTouchEnd = (event: TouchEvent): void => {
   <article class="project glass-card" :aria-labelledby="`project-${project.id}`">
     <header class="head">
       <div>
-        <h3 :id="`project-${project.id}`" class="title">{{ project.title }}</h3>
+        <h4 :id="`project-${project.id}`" class="title">{{ project.title }}</h4>
         <p class="role">{{ project.role }}</p>
       </div>
       <a class="open" :href="project.url" target="_blank" rel="noopener noreferrer">
@@ -104,7 +104,7 @@ const onTouchEnd = (event: TouchEvent): void => {
               :alt="`${project.title}, ${screen.title}: десктоп`"
               width="1800"
               height="1125"
-              :loading="eager ? 'eager' : 'lazy'"
+              loading="lazy"
               decoding="async"
             />
           </Transition>
@@ -119,7 +119,7 @@ const onTouchEnd = (event: TouchEvent): void => {
               :alt="`${project.title}, ${screen.title}: телефон`"
               width="640"
               height="1385"
-              :loading="eager ? 'eager' : 'lazy'"
+              loading="lazy"
               decoding="async"
             />
           </Transition>

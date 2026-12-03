@@ -1,4 +1,4 @@
-// 👇 ПОРТФОЛИО (/portfolio) — все тексты, проекты, опыт и стек страницы.
+// 👇 ПОРТФОЛИО под плитками главной — все тексты, проекты, опыт и стек.
 // Скриншоты лежат в src/assets/portfolio/<папка>/<экран>-desktop.webp и <экран>-mobile.webp:
 // добавь пару файлов и строку в screens — экран появится в просмотре.
 
@@ -50,13 +50,6 @@ export const portfolio = {
   headline: 'Делаю проекты целиком: от макета до сервера',
   intro:
     'Fullstack-разработчик и UI/UX-дизайнер. Рисую интерфейс, пишу фронтенд и бэкенд, поднимаю серверы и слежу за сетью. Ещё делаю 3D, монтирую видео и рисую.',
-
-  contacts: [
-    { label: 'Telegram', url: 'https://t.me/hanosuko' },
-    { label: 'GitHub', url: 'https://github.com/Hanosuko' },
-    { label: 'YouTube', url: 'https://youtube.com/@hanosuko' },
-    { label: 'TikTok', url: 'https://www.tiktok.com/@hanosuko' },
-  ],
 
   projects: [
     {

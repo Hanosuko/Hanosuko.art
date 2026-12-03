@@ -1,42 +1,26 @@
 <script setup lang="ts">
-// Страница /portfolio. Тексты и списки — в src/config/portfolio.ts
-import { ArrowLeft, ArrowUpRight } from 'lucide-vue-next'
-import { identity } from '@/config/identity'
+// Портфолио под плитками главной. Тексты и списки — в src/config/portfolio.ts
+import { ArrowUpRight } from 'lucide-vue-next'
 import { portfolio } from '@/config/portfolio'
 import ProjectShowcase from './ProjectShowcase.vue'
 </script>
 
 <template>
-  <main class="page">
-    <nav class="top" aria-label="Навигация">
-      <a href="/"><ArrowLeft :size="16" aria-hidden="true" /> {{ identity.nickname }}</a>
-      <span>
-        <a href="#projects">Проекты</a>
-        <a href="#experience">Опыт</a>
-        <a href="#skills">Стек</a>
-      </span>
-    </nav>
-
+  <div id="portfolio" class="portfolio" lang="ru">
     <header class="hero">
-      <img :src="identity.avatarUrl" :alt="identity.nickname" width="96" height="96" />
-      <h1>{{ portfolio.headline }}</h1>
+      <h2>{{ portfolio.headline }}</h2>
       <p>{{ portfolio.intro }}</p>
-      <div class="contacts">
-        <a v-for="item in portfolio.contacts" :key="item.url" :href="item.url" target="_blank" rel="noopener noreferrer">
-          {{ item.label }}
-        </a>
-      </div>
     </header>
 
     <section id="projects">
-      <h2>Проекты</h2>
+      <h3>Проекты</h3>
       <div class="projects">
-        <ProjectShowcase v-for="(project, i) in portfolio.projects" :key="project.id" :project="project" :eager="i === 0" />
+        <ProjectShowcase v-for="project in portfolio.projects" :key="project.id" :project="project" />
       </div>
     </section>
 
     <section id="experience">
-      <h2>Опыт</h2>
+      <h3>Опыт</h3>
       <ul class="rows">
         <li v-for="job in portfolio.experience" :key="job.name">
           <a :href="job.url" target="_blank" rel="noopener noreferrer">
@@ -50,7 +34,7 @@ import ProjectShowcase from './ProjectShowcase.vue'
     </section>
 
     <section id="skills">
-      <h2>Стек</h2>
+      <h3>Стек</h3>
       <dl class="skills">
         <div v-for="group in portfolio.skills" :key="group.title">
           <dt>{{ group.title }}</dt>
@@ -60,7 +44,7 @@ import ProjectShowcase from './ProjectShowcase.vue'
     </section>
 
     <section id="open-source">
-      <h2>Открытый код</h2>
+      <h3>Открытый код</h3>
       <ul class="rows">
         <li v-for="repo in portfolio.openSource" :key="repo.name">
           <a :href="repo.url" target="_blank" rel="noopener noreferrer">
@@ -72,52 +56,23 @@ import ProjectShowcase from './ProjectShowcase.vue'
         </li>
       </ul>
     </section>
-  </main>
+  </div>
 </template>
 
 <style scoped>
-.page {
+.portfolio {
   display: flex;
   flex-direction: column;
-  gap: clamp(3.5rem, 8vw, 6rem);
+  gap: clamp(3rem, 7vw, 5rem);
+  width: 100%;
   max-width: 72rem;
-  margin: 0 auto;
-  padding:
-    max(1.25rem, env(safe-area-inset-top))
-    max(1.25rem, env(safe-area-inset-right))
-    max(4rem, env(safe-area-inset-bottom))
-    max(1.25rem, env(safe-area-inset-left));
+  padding: clamp(2rem, 6vw, 4rem) 0;
 }
 
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.8rem;
-}
-
-.top span {
-  display: flex;
-  gap: clamp(0.75rem, 3vw, 1.5rem);
-}
-
-.top a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2.75rem;
-  color: var(--color-text-muted);
-}
-
-.hero img {
-  border-radius: 1.5rem;
-}
-
-.hero h1 {
+.hero h2 {
   max-width: 20ch;
-  margin: 1.5rem 0 1rem;
-  font-size: clamp(1.75rem, 5.4vw, 3.6rem);
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 4.6vw, 3rem);
   line-height: 1.15;
   font-weight: 700;
   text-wrap: balance;
@@ -127,39 +82,10 @@ import ProjectShowcase from './ProjectShowcase.vue'
   max-width: 44rem;
   margin: 0;
   color: var(--color-text-muted);
-  font-size: 1rem;
   line-height: 1.7;
 }
 
-.contacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.75rem;
-}
-
-.contacts a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0 1.1rem;
-  border: 1px solid #3a3a3a;
-  border-radius: 0.75rem;
-  font-size: 0.85rem;
-}
-
-.contacts a:first-child {
-  border-color: var(--color-text);
-  background: var(--color-text);
-  color: var(--color-background);
-  font-weight: 700;
-}
-
-section {
-  scroll-margin-top: 1.5rem;
-}
-
-h2 {
+h3 {
   margin: 0 0 1.25rem;
   font-size: clamp(1.3rem, 3vw, 1.9rem);
   font-weight: 700;
@@ -234,7 +160,6 @@ a:focus-visible {
 }
 
 @media (hover: hover) {
-  .top a:hover,
   .rows a:hover span {
     color: var(--color-text);
   }

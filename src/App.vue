@@ -12,6 +12,7 @@ import ViewCounter from '@/components/ViewCounter.vue'
 import SetupPanel from '@/components/SetupPanel.vue'
 import PhotoPanel from '@/components/PhotoPanel.vue'
 import ServerStatus from '@/components/ServerStatus.vue'
+import PortfolioSection from '@/components/portfolio/PortfolioSection.vue'
 import IntroOverlay from '@/components/IntroOverlay.vue'
 
 useThemeVars(profile.theme)
@@ -51,6 +52,8 @@ useAnimatedTitle(profile.identity.nickname)
 
       <CustomLinks class="bento-wide order-8" />
     </div>
+
+    <PortfolioSection />
 
     <ViewCounter v-if="profile.features.viewCounter" class="view-counter" />
   </main>
