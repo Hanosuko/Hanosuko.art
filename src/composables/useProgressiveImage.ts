@@ -1,8 +1,11 @@
 import { computed, ref, watch } from 'vue'
+import { pickAnimated } from '@/utils/avifAlpha'
 
 export interface ProgressiveSource {
   static: string
   animated: string | null
+  // Замена animated для браузеров без прозрачности в анимированном AVIF
+  animatedFallback?: string
 }
 
 // Сначала лёгкая статичная картинка, анимированная подменяет её, когда догрузится.
@@ -17,11 +20,13 @@ export function useProgressiveImage(source: () => ProgressiveSource | null) {
       animatedReady.value = null
       const target = value?.animated
       if (!target || reduceMotion) return
-      const image = new Image()
-      image.onload = () => {
-        if (source()?.animated === target) animatedReady.value = target
-      }
-      image.src = target
+      void pickAnimated({ src: target, fallbackSrc: value?.animatedFallback }).then((url) => {
+        const image = new Image()
+        image.onload = () => {
+          if (source()?.animated === target) animatedReady.value = url
+        }
+        image.src = url
+      })
     },
     { immediate: true },
   )

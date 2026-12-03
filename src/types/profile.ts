@@ -90,6 +90,8 @@ export interface DiscordConnectionConfig {
 // Слой эффекта профиля — поля как в Discord (collectibles-products → items[].effects[])
 export interface ProfileEffectLayer {
   src: string
+  // Тот же слой в APNG — для Safari, где у анимированного AVIF не работает прозрачность
+  fallbackSrc?: string
   // Через сколько мс после старта показать и сколько он играет
   start: number
   duration: number
@@ -122,7 +124,8 @@ export interface DiscordMedia {
   avatar?: string
   // Баннер и украшение: статичная картинка сразу, анимированная подменяет её после загрузки
   banner?: { static: string; animated: string | null }
-  decoration?: { static: string; animated: string | null }
+  // animatedFallback — украшение в APNG для Safari, где у анимированного AVIF нет прозрачности
+  decoration?: { static: string; animated: string | null; animatedFallback?: string }
   // Значок тега сервера рядом с ником
   clanBadge?: string
 }

@@ -6,6 +6,7 @@ import bannerStatic from '@/assets/discord/banner.png'
 import bannerAnimated from '@/assets/discord/banner.webp'
 import decorationStatic from '@/assets/discord/decoration.png'
 import decorationAnimated from '@/assets/discord/decoration-animated.avif'
+import decorationAnimatedPng from '@/assets/discord/decoration-animated.png'
 import clanBadge from '@/assets/discord/clan-badge.png'
 import nitroGoldIcon from '@/assets/badges/icons/nitro-gold.png'
 import hypesquadBrillianceIcon from '@/assets/badges/icons/hypesquad-brilliance.png'
@@ -26,6 +27,9 @@ import motdJoinHighlightedImage from '@/assets/server/motd-join-highlighted.webp
 import motdTooltipImage from '@/assets/server/motd-tooltip.png'
 import letsPlayIntro from '@/assets/effects/lets-play/intro.avif'
 import letsPlayLoop from '@/assets/effects/lets-play/loop.avif'
+// APNG грузит только Safari: у него в анимированном AVIF не работает прозрачность
+import letsPlayIntroPng from '@/assets/effects/lets-play/intro.png'
+import letsPlayLoopPng from '@/assets/effects/lets-play/loop.png'
 import letsPlayStatic from '@/assets/effects/lets-play/static.png'
 
 const photoAssets = import.meta.glob('/src/assets/photos/*.{avif,gif,jpeg,jpg,png,webp}', {
@@ -53,7 +57,7 @@ export const profile: Profile = {
     media: {
       avatar: identity.avatarUrl,
       banner: { static: bannerStatic, animated: bannerAnimated },
-      decoration: { static: decorationStatic, animated: decorationAnimated },
+      decoration: { static: decorationStatic, animated: decorationAnimated, animatedFallback: decorationAnimatedPng },
       clanBadge,
     },
     // 👇 ТЕМА ПРОФИЛЯ NITRO — два цвета из Discord → «Тема и баннер». Убери theme — карточка станет тёмной
@@ -117,8 +121,8 @@ export const profile: Profile = {
       title: "Let's Play",
       reducedMotionSrc: letsPlayStatic,
       layers: [
-        { src: letsPlayIntro, start: 0, duration: 4904, zIndex: 110 },
-        { src: letsPlayLoop, start: 7906, duration: 4906, loop: true, loopDelay: 3000, zIndex: 100 },
+        { src: letsPlayIntro, fallbackSrc: letsPlayIntroPng, start: 0, duration: 4904, zIndex: 110 },
+        { src: letsPlayLoop, fallbackSrc: letsPlayLoopPng, start: 7906, duration: 4906, loop: true, loopDelay: 3000, zIndex: 100 },
       ],
     },
   },

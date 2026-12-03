@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import type { ProfileEffect, ProfileEffectLayer } from '@/types/profile'
 import { useIntro } from '@/composables/useIntro'
+import { pickAnimated } from '@/utils/avifAlpha'
 
 const props = defineProps<{ effect: ProfileEffect }>()
 
@@ -32,15 +33,16 @@ let started = false
 let disposed = false
 let nextId = 0
 
-const download = (src: string): Promise<Blob | null> => {
-  let file = files.get(src)
+const download = (layer: ProfileEffectLayer): Promise<Blob | null> => {
+  let file = files.get(layer.src)
   if (!file) {
-    // Эффект весит ~2 МБ (растровые точки плохо сжимаются) — низкий приоритет,
+    // Эффект весит ~2 МБ, в Safari ~7 МБ (растровые точки плохо сжимаются) — низкий приоритет,
     // чтобы шрифты, аватар и остальная страница грузились первыми
-    file = fetch(src, { priority: 'low' })
+    file = pickAnimated(layer)
+      .then((src) => fetch(src, { priority: 'low' }))
       .then((response) => (response.ok ? response.blob() : null))
       .catch(() => null)
-    files.set(src, file)
+    files.set(layer.src, file)
   }
   return file
 }
@@ -60,7 +62,7 @@ const hide = (id: number): void => {
 }
 
 const show = async (layer: ProfileEffectLayer): Promise<void> => {
-  const blob = await download(layer.src)
+  const blob = await download(layer)
   if (!blob || disposed) return
   const item = { id: ++nextId, src: URL.createObjectURL(blob), zIndex: layer.zIndex ?? 0, duration: layer.duration }
   shown.value = [...shown.value, item]
@@ -81,7 +83,7 @@ const start = async (): Promise<void> => {
   if (started || staticOnly) return
   started = true
   // Ждём все файлы: иначе тяжёлое вступление может запоздать и наложиться на петлю
-  const loaded = await Promise.all(props.effect.layers.map((layer) => download(layer.src)))
+  const loaded = await Promise.all(props.effect.layers.map((layer) => download(layer)))
   if (disposed || loaded.includes(null)) return
   for (const layer of props.effect.layers) schedule(layer, layer.start)
 }
@@ -91,7 +93,7 @@ onMounted(() => {
   // Качаем заранее, пока висит заставка, — после клика эффект стартует сразу.
   // Но только когда загрузилась сама страница: start() всё равно дождётся файлов
   const prefetch = (): void => {
-    if (!disposed) for (const layer of props.effect.layers) void download(layer.src)
+    if (!disposed) for (const layer of props.effect.layers) void download(layer)
   }
   if (document.readyState === 'complete') prefetch()
   else window.addEventListener('load', prefetch, { once: true })
