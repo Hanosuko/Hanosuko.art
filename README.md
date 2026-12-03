@@ -56,7 +56,7 @@ npm run preview
 
 ## Портфолио
 
-Отдельная страница `/portfolio/`: вход — `portfolio/index.html`, вёрстка — `src/portfolio/`, все тексты, опыт и стек — `src/config/portfolio.ts`. Код главной она не загружает.
+Блок под плитками главной: вёрстка — `src/components/portfolio/`, все тексты, опыт и стек — `src/config/portfolio.ts`.
 
 Экран в просмотре — пара картинок `src/assets/portfolio/<папка>/<экран>-desktop.webp` (1800×1125) и `<экран>-mobile.webp` (640×1385) плюс строка в `screens`. Скриншоты админки сняты на выдуманных данных: настоящие ники, ID и суммы сюда класть нельзя.
 
