@@ -235,6 +235,17 @@ import { MorphIcon } from 'morphicons/vue'
 
 `og:image` должен быть абсолютным URL, поэтому `identity.siteUrl` должен указывать на настоящий домен.
 
+## Шрифты
+
+Основной шрифт — Monocraft. Обычный текст (латиница, кириллица, знаки) берётся из лёгких `Monocraft-core.woff2` и `Monocraft-Bold-core.woff2`, они же предзагружаются в `index.html`. Полные `Monocraft*.woff2` браузер качает, только если на странице встретился символ не из списка `unicode-range` в `src/style.css`. Сменили шрифт — пересоберите подмножества (`pip install fonttools brotli`):
+
+```sh
+U="U+0000-00FF,U+0400-045F,U+0490-0491,U+2000-206F,U+20AC,U+2116,U+2122,U+2190-2193,U+2212"
+for f in Monocraft Monocraft-Bold; do
+  pyftsubset src/assets/fonts/$f.woff2 --unicodes="$U" --layout-features='*' --flavor=woff2 --output-file=src/assets/fonts/$f-core.woff2
+done
+```
+
 ## Музыка
 
 Положите аудиофайлы в:

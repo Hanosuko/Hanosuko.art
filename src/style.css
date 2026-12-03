@@ -21,6 +21,27 @@
   font-display: swap;
 }
 
+/* *-core — латиница, кириллица и знаки: 27 КБ вместо 98 на оба начертания. Объявлены ниже полных,
+   поэтому для своих символов важнее их; полный шрифт качается, только если на странице есть
+   символ не из списка. Как сделать заново — в README, раздел «Шрифты» */
+@font-face {
+  font-family: 'Monocraft';
+  src: url('./assets/fonts/Monocraft-core.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0400-045F, U+0490-0491, U+2000-206F, U+20AC, U+2116, U+2122, U+2190-2193, U+2212;
+}
+
+@font-face {
+  font-family: 'Monocraft';
+  src: url('./assets/fonts/Monocraft-Bold-core.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0400-045F, U+0490-0491, U+2000-206F, U+20AC, U+2116, U+2122, U+2190-2193, U+2212;
+}
+
 /* Шрифт ника в Discord-карточке — ближайший свободный аналог шрифта Discord (SIL Open Font License) */
 @font-face {
   font-family: 'Almendra';
