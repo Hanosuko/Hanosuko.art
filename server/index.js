@@ -6,6 +6,7 @@ import { dirname } from 'node:path'
 import { createCistiersClient } from './cistiers.js'
 import { createServerStatusClient } from './minecraft.js'
 import { createDiscordClient } from './discord.js'
+import { createMyTiersClient } from './mytiers.js'
 
 const PORT = Number(process.env.PORT ?? 3000)
 const HOST = process.env.HOST ?? '127.0.0.1'
@@ -25,6 +26,12 @@ db.exec(`
     ip_hash TEXT NOT NULL,
     day TEXT NOT NULL,
     PRIMARY KEY (ip_hash, day)
+  );
+  CREATE TABLE IF NOT EXISTS upstream_cache (
+    key TEXT PRIMARY KEY,
+    body BLOB NOT NULL,
+    content_type TEXT NOT NULL,
+    fetched_at INTEGER NOT NULL
   );
 `)
 
@@ -51,6 +58,21 @@ const cistiers = createCistiersClient({ userAgent: process.env.CISTIERS_USER_AGE
 
 const serverStatus = createServerStatusClient({ address: process.env.MC_SERVER_ADDRESS || undefined })
 const discord = createDiscordClient({ userId: process.env.DISCORD_USER_ID || undefined })
+
+// Последние удачные ответы внешних сервисов: переживают и падение сервиса, и перезапуск контейнера
+const readCache = db.prepare('SELECT body, content_type, fetched_at FROM upstream_cache WHERE key = ?')
+const writeCache = db.prepare(
+  'INSERT INTO upstream_cache (key, body, content_type, fetched_at) VALUES (?, ?, ?, ?) ' +
+    'ON CONFLICT(key) DO UPDATE SET body = excluded.body, content_type = excluded.content_type, fetched_at = excluded.fetched_at',
+)
+const cacheStore = {
+  get: (key) => {
+    const row = readCache.get(key)
+    return row ? { body: row.body, contentType: row.content_type, fetchedAt: Number(row.fetched_at) } : null
+  },
+  set: (key, entry) => writeCache.run(key, entry.body, entry.contentType, entry.fetchedAt),
+}
+const mytiers = createMyTiersClient({ username: process.env.MYTIERS_USERNAME || undefined, store: cacheStore })
 
 const app = express()
 app.disable('x-powered-by')
@@ -92,6 +114,17 @@ for (const [kind, maxAge] of [['user', 300], ['presence', 10]]) {
   })
 }
 
+const MYTIERS_MAX_AGE = { player: 60, guilds: 300, avatar: 3600 }
+app.get('/api/mytiers/:kind', async (req, res) => {
+  const { status, body, contentType, stale } = await mytiers.handle(req.params.kind, req.query.username)
+  res
+    .status(status)
+    .set('content-type', contentType)
+    .set('cache-control', status === 200 ? `public, max-age=${MYTIERS_MAX_AGE[req.params.kind]}` : 'no-store')
+  if (stale) res.set('x-cache', 'stale')
+  res.send(body)
+})
+
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true })
 })
@@ -99,6 +132,7 @@ app.get('/api/health', (_req, res) => {
 const httpServer = app.listen(PORT, HOST, () => {
   console.log(`[link-profile-api] listening on ${HOST}:${PORT}`)
   void cistiers.warmUp()
+  void mytiers.warmUp()
 })
 
 // В контейнере node — процесс № 1, и без обработчика SIGTERM просто игнорируется:
