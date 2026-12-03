@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { Shuffle, SkipBack, SkipForward } from 'lucide-vue-next'
 // Данные иконок для morphicons: иконки не меняются скачком, а перетекают одна в другую
 import { AudioLines, Music, Pause, Play, Volume2, VolumeX } from 'lucide'
@@ -168,6 +168,7 @@ const progressPercent = computed(() => {
   return (currentTime.value / duration.value) * 100
 })
 
+// Единственное место, где меняется src. flush: 'post' — к первому треку <audio> уже на странице
 watch(currentTrack, (track) => {
   const element = audioElement.value
   if (!element || !track) return
@@ -176,8 +177,9 @@ watch(currentTrack, (track) => {
   element.src = track.src
   element.load()
   currentTime.value = 0
+  duration.value = 0
   if (wasPlaying) void playCurrent()
-})
+}, { flush: 'post' })
 
 watch(volumeLevel, (value) => {
   const element = audioElement.value
@@ -189,17 +191,19 @@ watch(volumeLevel, (value) => {
   }
 })
 
+// Случайный первый трек выбирается до отрисовки — иначе сначала грузился бы нулевой
+watch(tracks, (list) => {
+  currentIndex.value = Math.floor(Math.random() * list.length)
+  buildOrder()
+}, { flush: 'sync' })
+
 onMounted(async () => {
   await load()
   if (!tracks.value.length) return
-  if (tracks.value.length > 1) {
-    currentIndex.value = Math.floor(Math.random() * tracks.value.length)
-  }
-  buildOrder()
+  await nextTick()
   const element = audioElement.value
   if (!element) return
   element.volume = volumeLevel.value
-  element.src = currentTrack.value?.src ?? ''
   if (!settings.autoplay) return
 
   try {
