@@ -142,6 +142,8 @@ const onLoadedMetadata = (): void => {
 // Кнопка следует за самим аудио: паузу ставят и наушники, и медиаклавиши, и звонок на телефоне
 const onPlay = (): void => {
   isPlaying.value = true
+  // Заиграло — автозапуск больше не нужен, иначе он отменил бы паузу, нажатую сразу после старта
+  removeUnlock()
 }
 
 const onPause = (): void => {
@@ -228,14 +230,8 @@ onMounted(async () => {
   }
 
   // Именно click: касание (touchstart, pointerdown) разрешением на звук не считается.
-  // Не вышло — пробуем на следующем действии, получилось — больше не слушаем
-  const unlock = (): void => {
-    if (!element.paused) {
-      removeUnlock()
-      return
-    }
-    element.play().then(removeUnlock, () => undefined)
-  }
+  // Не вышло — пробуем на следующем действии; как только заиграет, onPlay снимет слушатели
+  const unlock = (): void => void playCurrent()
   autoplayUnlock = unlock
   window.addEventListener('click', unlock)
   window.addEventListener('keydown', unlock)
