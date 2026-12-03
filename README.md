@@ -110,7 +110,8 @@ curl -o public/discord/avatar.png                  "$C/avatars/$U/<avatar>.png?s
 curl -o src/assets/discord/banner.png              "$C/banners/$U/<banner>.png?size=600"
 curl -o src/assets/discord/banner.webp             "$C/banners/$U/<banner>.webp?size=600&animated=true"
 curl -o src/assets/discord/decoration.png          "$C/avatar-decoration-presets/<avatar_decoration_data.asset>.png?size=240&passthrough=false"
-curl -o src/assets/discord/decoration-animated.png "$C/avatar-decoration-presets/<avatar_decoration_data.asset>.png?size=240&passthrough=true"
+curl -o /tmp/decoration.png                        "$C/avatar-decoration-presets/<avatar_decoration_data.asset>.png?size=240&passthrough=true"
+node scripts/apng-to-avif.mjs /tmp/decoration.png src/assets/discord/decoration-animated.avif 60 240
 curl -o src/assets/discord/clan-badge.png          "$C/clan-badges/<primary_guild.identity_guild_id>/<primary_guild.badge>.png?size=32"
 ```
 
