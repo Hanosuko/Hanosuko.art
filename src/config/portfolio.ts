@@ -1,11 +1,14 @@
-// 👇 ПОРТФОЛИО под плитками главной — все тексты, проекты, опыт и стек.
-// Скриншоты лежат в src/assets/portfolio/<папка>/<экран>-desktop.webp и <экран>-mobile.webp:
-// добавь пару файлов и строку в screens — экран появится в просмотре.
+// 👇 ПОРТФОЛИО под плитками главной — проекты, опыт и стек.
+// Скриншоты лежат в src/assets/portfolio/<папка>/<экран>-desktop.webp и <экран>-mobile.webp.
+// Страницы сняты целиком и листаются внутри кадра. WebP не бывает выше 16 383 px, поэтому
+// длинный кадр режется на части <экран>-mobile-1.webp, -2.webp… — они встают друг под другом.
+// Добавь файлы и строку в screens — экран появится в просмотре.
 
 export interface Screen {
   title: string
-  desktop: string
-  mobile: string
+  /** Части одного кадра сверху вниз; обычно одна */
+  desktop: string[]
+  mobile: string[]
 }
 
 export interface ScreenSet {
@@ -30,10 +33,15 @@ const shots = import.meta.glob('/src/assets/portfolio/*/*.webp', {
   query: '?url',
 }) as Record<string, string>
 
-const shot = (path: string): string => {
-  const url = shots[`/src/assets/portfolio/${path}.webp`]
-  if (!url) throw new Error(`Нет скриншота: src/assets/portfolio/${path}.webp`)
-  return url
+const shot = (path: string): string[] => {
+  const whole = shots[`/src/assets/portfolio/${path}.webp`]
+  if (whole) return [whole]
+  const parts: string[] = []
+  for (let i = 1; shots[`/src/assets/portfolio/${path}-${i}.webp`]; i++) {
+    parts.push(shots[`/src/assets/portfolio/${path}-${i}.webp`]!)
+  }
+  if (!parts.length) throw new Error(`Нет скриншота: src/assets/portfolio/${path}.webp`)
+  return parts
 }
 
 const screens = (folder: string, list: Array<[file: string, title: string]>): Screen[] =>
@@ -60,9 +68,8 @@ export const portfolio = {
           label: 'Сайт',
           screens: screens('cisprac', [
             ['home', 'Главная'],
-            ['modes', 'Режимы'],
             ['shop', 'Магазин'],
-            ['tournaments', 'Турниры'],
+            ['top', 'Топ игроков'],
           ]),
         },
         {
@@ -93,9 +100,7 @@ export const portfolio = {
           id: 'site',
           label: 'Сайт',
           screens: screens('lxvecvlt', [
-            ['home', 'Обложка'],
-            ['tour', 'Тур'],
-            ['rating', 'Оценка'],
+            ['home', 'Главная'],
           ]),
         },
       ],

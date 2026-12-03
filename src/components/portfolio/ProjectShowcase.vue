@@ -1,6 +1,7 @@
 <script setup lang="ts">
-// Просмотр проекта: десктоп и телефон показывают один и тот же экран и листаются вместе —
-// вкладками, стрелками, клавишами ← → и свайпом.
+// Просмотр проекта: десктоп и телефон показывают одну и ту же страницу целиком.
+// Экраны переключаются вкладками, стрелками, клавишами ← → и свайпом; внутри кадра страница
+// прокручивается, и второй кадр едет следом — на ту же долю страницы.
 import { computed, nextTick, ref, watch } from 'vue'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-vue-next'
 import type { Project } from '@/config/portfolio'
@@ -10,9 +11,13 @@ const props = defineProps<{ project: Project }>()
 const setIndex = ref(0)
 const index = ref(0)
 const tabs = ref<HTMLElement | null>(null)
+const desktopFrame = ref<HTMLElement | null>(null)
+const mobileFrame = ref<HTMLElement | null>(null)
 
 const current = computed(() => props.project.sets[setIndex.value]!)
 const screen = computed(() => current.value.screens[index.value]!)
+// Один экран и без переключателя — листать нечего, полоса со вкладками и стрелки не нужны
+const single = computed(() => props.project.sets.length === 1 && current.value.screens.length === 1)
 
 const selectSet = (next: number): void => {
   setIndex.value = next
@@ -27,8 +32,9 @@ const go = (step: number): void => {
 // Остальные экраны качаются, только когда человек начал смотреть проект: до этого страница лёгкая
 const preload = (): void => {
   for (const item of current.value.screens) {
-    new Image().src = item.desktop
-    new Image().src = item.mobile
+    // Первая часть кадра: остальные подгрузятся сами, когда до них долистают
+    new Image().src = item.desktop[0]!
+    new Image().src = item.mobile[0]!
   }
 }
 
@@ -37,9 +43,28 @@ const onPointerEnter = (event: PointerEvent): void => {
   if (event.pointerType === 'mouse') preload()
 }
 
+// Кадры прокручиваются вместе. Чужой scroll от нашей же подстройки пропускаем, иначе кадры дёргают друг друга
+let echo: HTMLElement | null = null
+const follow = (event: Event): void => {
+  const from = event.currentTarget as HTMLElement
+  if (echo === from) {
+    echo = null
+    return
+  }
+  const to = from === desktopFrame.value ? mobileFrame.value : desktopFrame.value
+  const range = from.scrollHeight - from.clientHeight
+  if (!to || range <= 0) return
+  const top = Math.round((from.scrollTop / range) * (to.scrollHeight - to.clientHeight))
+  if (Math.abs(to.scrollTop - top) < 1) return
+  echo = to
+  to.scrollTop = top
+}
+
 watch([setIndex, index], async () => {
   preload()
   await nextTick()
+  echo = null
+  for (const frame of [desktopFrame.value, mobileFrame.value]) frame?.scrollTo({ top: 0 })
   const row = tabs.value
   const tab = row?.querySelector<HTMLElement>('[aria-current="true"]')
   // Не scrollIntoView: он двигает и саму страницу
@@ -77,6 +102,7 @@ const onTouchEnd = (event: TouchEvent): void => {
     <!-- Клавиши ловит весь просмотр: работают и с вкладок, и со стрелок, и после клика по скриншоту -->
     <div
       class="viewer"
+      :class="{ single }"
       role="group"
       tabindex="-1"
       :aria-label="`Скриншоты ${project.title}`"
@@ -85,7 +111,7 @@ const onTouchEnd = (event: TouchEvent): void => {
       @pointerenter="onPointerEnter"
       @focusin.once="preload"
     >
-      <div class="bar">
+      <div v-if="!single" class="bar">
         <div v-if="project.sets.length > 1" class="sets">
           <button
             v-for="(set, i) in project.sets"
@@ -110,42 +136,61 @@ const onTouchEnd = (event: TouchEvent): void => {
         </div>
       </div>
 
-      <button type="button" class="arrow prev" aria-label="Предыдущий экран" @click="go(-1)">
-        <ArrowLeft :size="18" aria-hidden="true" />
-      </button>
-      <button type="button" class="arrow next" aria-label="Следующий экран" @click="go(1)">
-        <ArrowRight :size="18" aria-hidden="true" />
-      </button>
+      <template v-if="!single">
+        <button type="button" class="arrow prev" aria-label="Предыдущий экран" @click="go(-1)">
+          <ArrowLeft :size="18" aria-hidden="true" />
+        </button>
+        <button type="button" class="arrow next" aria-label="Следующий экран" @click="go(1)">
+          <ArrowRight :size="18" aria-hidden="true" />
+        </button>
+      </template>
 
-      <div class="shot desktop" @touchstart.passive="onTouchStart" @touchend.passive="onTouchEnd">
-        <Transition name="fade">
+      <!-- tabindex: кадр прокручивается и с клавиатуры, стрелками ↑ ↓ -->
+      <div
+        ref="desktopFrame"
+        class="shot desktop"
+        tabindex="0"
+        :aria-label="`${project.title}, ${screen.title}: десктоп`"
+        @scroll.passive="follow"
+        @touchstart.passive="onTouchStart"
+        @touchend.passive="onTouchEnd"
+      >
+        <div :key="screen.desktop[0]" class="page">
           <img
-            :key="screen.desktop"
-            :src="screen.desktop"
-            :alt="`${project.title}, ${screen.title}: десктоп`"
+            v-for="(part, i) in screen.desktop"
+            :key="part"
+            :src="part"
+            :alt="i === 0 ? `${project.title}, ${screen.title}: страница целиком на десктопе` : ''"
             width="1800"
-            height="1125"
             loading="lazy"
             decoding="async"
           />
-        </Transition>
+        </div>
       </div>
-      <div class="shot mobile" @touchstart.passive="onTouchStart" @touchend.passive="onTouchEnd">
-        <Transition name="fade">
+      <div
+        ref="mobileFrame"
+        class="shot mobile"
+        tabindex="0"
+        :aria-label="`${project.title}, ${screen.title}: телефон`"
+        @scroll.passive="follow"
+        @touchstart.passive="onTouchStart"
+        @touchend.passive="onTouchEnd"
+      >
+        <div :key="screen.mobile[0]" class="page">
           <img
-            :key="screen.mobile"
-            :src="screen.mobile"
-            :alt="`${project.title}, ${screen.title}: телефон`"
-            width="640"
-            height="1385"
+            v-for="(part, i) in screen.mobile"
+            :key="part"
+            :src="part"
+            :alt="i === 0 ? `${project.title}, ${screen.title}: страница целиком на телефоне` : ''"
+            width="520"
             loading="lazy"
             decoding="async"
           />
-        </Transition>
+        </div>
       </div>
     </div>
 
-    <p v-if="current.note" class="note">{{ current.note }}</p>
+    <p class="note">{{ current.note ?? 'Страницы сняты целиком: листай внутри кадра.' }}</p>
   </article>
 </template>
 
@@ -215,15 +260,20 @@ p {
   transition: background-color 0.2s ease;
 }
 
-/* Колонки в пропорциях скриншотов (1800×1125 и 640×1385), поэтому кадры всегда одной высоты */
+/* Кадры 16:9 и 390:844 (экран телефона). Колонки в той же пропорции, поэтому кадры всегда одной высоты:
+   (16 / 9) : (390 / 844) ≈ 3.847 : 1 */
 .viewer {
   display: grid;
   grid-template:
     'bar arrows' auto
-    'desktop mobile' auto / minmax(0, 3.4625fr) minmax(0, 1fr);
+    'desktop mobile' auto / minmax(0, 3.847fr) minmax(0, 1fr);
   align-items: center;
   gap: 0.75rem 1rem;
   outline: none;
+}
+
+.viewer.single {
+  grid-template: 'desktop mobile' auto / minmax(0, 3.847fr) minmax(0, 1fr);
 }
 
 .bar {
@@ -308,43 +358,46 @@ p {
 }
 
 .shot {
-  position: relative;
-  overflow: hidden;
+  overflow: hidden auto;
   background: #0c0c0c;
-}
-
-/* Тонкая линия поверх кадра: тёмный скриншот не сливается с плиткой */
-.shot::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: inherit;
-  pointer-events: none;
+  /* Тонкая линия по краю: тёмный скриншот не сливается с плиткой */
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+  scrollbar-width: thin;
 }
 
 .desktop {
   grid-area: desktop;
-  aspect-ratio: 1800 / 1125;
+  aspect-ratio: 16 / 9;
   border-radius: 0.85rem;
 }
 
 .mobile {
   grid-area: mobile;
-  aspect-ratio: 640 / 1385;
+  aspect-ratio: 390 / 844;
   border-radius: 1.25rem;
 }
 
-.shot img {
-  position: absolute;
-  inset: 0;
+.page {
+  animation: appear 0.25s ease;
+}
+
+/* Части длинного кадра встают встык, без щелей */
+.page img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+.shot:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
@@ -353,16 +406,6 @@ a:focus-visible {
 .tabs button:focus-visible {
   outline-offset: -4px;
   border-radius: 0.65rem;
-}
-
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.25s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
 }
 
 @media (hover: hover) {
@@ -400,8 +443,15 @@ a:focus-visible {
     padding: 1rem;
   }
 
-  .viewer {
+  .viewer,
+  .viewer.single {
     grid-template: 'bar' auto 'desktop' auto 'mobile' auto / minmax(0, 1fr);
+  }
+
+  /* Листается только телефонный кадр, десктоп едет за ним. Иначе на телефоне страница застревает
+     в двух кадрах подряд: палец, проводящий мимо них, должен листать саму страницу */
+  .desktop {
+    overflow-y: hidden;
   }
 
   .bar {
@@ -429,8 +479,10 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-enter-active,
-  .fade-leave-active,
+  .page {
+    animation: none;
+  }
+
   .project a,
   .project button {
     transition: none;
