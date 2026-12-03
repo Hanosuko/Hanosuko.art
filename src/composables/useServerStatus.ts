@@ -3,7 +3,6 @@ import { onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 // Ответ /api/server и https://api.mcsrvstat.us/3/<адрес> (только нужные поля, формат одинаковый)
 export interface ServerStatusResponse {
   online: boolean
-  icon?: string
   players?: { online: number; max: number }
 }
 

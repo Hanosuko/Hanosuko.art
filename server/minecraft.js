@@ -118,7 +118,6 @@ export const createServerStatusClient = ({ address = DEFAULT_ADDRESS } = {}) => 
       const status = await ping(address, host, port)
       return {
         online: true,
-        icon: typeof status.favicon === 'string' ? status.favicon : undefined,
         players: { online: Number(status.players?.online ?? 0), max: Number(status.players?.max ?? 0) },
       }
     } catch (error) {
