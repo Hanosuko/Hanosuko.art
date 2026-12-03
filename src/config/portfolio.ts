@@ -110,10 +110,11 @@ export const portfolio = {
   ] satisfies Project[] as Project[],
 
   skills: [
-    { title: 'Веб и бэкенд', items: ['TypeScript', 'Vue', 'Python', 'Node.js', 'Fastify', 'Prisma', 'MySQL', 'Redis'] },
-    { title: 'Серверы и сеть', items: ['Docker', 'nginx', 'systemd', 'Velocity', 'Paper'] },
+    { title: 'Веб и бэкенд', items: ['TypeScript', 'Vue', 'Python', 'Node.js', 'Fastify', 'Prisma'] },
+    { title: 'Базы данных', items: ['PostgreSQL', 'MySQL', 'MariaDB', 'SQLite', 'Redis'] },
+    { title: 'Серверы и сеть', items: ['Docker', 'Dokploy', 'nginx', 'systemd', 'Velocity', 'Paper'] },
     { title: 'Плагины и боты', items: ['Java', 'discord.js', 'grammY'] },
-    { title: 'UI/UX', items: ['Figma'] },
+    { title: 'UI/UX и графика', items: ['Figma', 'Adobe Photoshop'] },
     { title: '3D', items: ['Blender', 'Blockbench'] },
     { title: 'Видео', items: ['After Effects', 'Sony Vegas', 'CapCut'] },
   ],
