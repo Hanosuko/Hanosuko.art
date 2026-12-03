@@ -2,7 +2,7 @@ import { computed, ref, shallowRef } from 'vue'
 import type { CistiersProfileResponse } from '@/types/cistiers'
 import type { CistiersSettings } from '@/types/profile'
 import type { KitTier, TierProfile, TierSourceState, UnrankedKit } from '@/types/tiers'
-import { localKitIcon, parseTier, tierColor } from '@/utils/tiers'
+import { localKitIcon, parseTier, tierColor, tierLabel } from '@/utils/tiers'
 
 // Первый запрос после запуска сервера ждёт скачивания дампа, поэтому запас больше обычного
 const TIMEOUT_MS = 30_000
@@ -22,13 +22,14 @@ export function useCistiers(settings: CistiersSettings): TierSourceState {
       const iconUrl = localKitIcon('cistiers', kit.slug) ?? kit.iconUrl ?? ''
       const parsed = parseTier(kit.tier)
       if (!parsed) return { slug: kit.slug, name: kit.name, iconUrl }
+      const peak = parseTier(kit.peak)
       return {
         slug: kit.slug,
         name: kit.name,
         iconUrl,
         color: kit.color ?? tierColor(parsed),
         ...parsed,
-        peak: null,
+        peak: peak ? tierLabel(peak) : null,
         points: kit.points,
       }
     })

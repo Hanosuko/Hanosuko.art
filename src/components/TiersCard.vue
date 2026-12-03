@@ -104,6 +104,9 @@ onBeforeUnmount(() => window.removeEventListener('load', showSkin))
 const score = computed(() => tierProfile.value?.points ?? 0)
 const pointsWord = computed(() => (score.value === 1 ? 'point' : 'points'))
 
+// Пик на самой плитке показывает только CISTiers; у MyTiers он в подсказке
+const tilePeak = (kit: KitTier): string | null => (activeId.value === 'cistiers' ? kit.peak : null)
+
 const hideBrokenImage = (event: Event): void => {
   ;(event.target as HTMLImageElement).style.visibility = 'hidden'
 }
@@ -176,12 +179,25 @@ const hideBrokenImage = (event: Event): void => {
             <span
               v-if="isRanked(kit)"
               class="mt-tile"
-              :aria-label="`${kit.name}: ${kit.retired ? 'retired ' : ''}${kit.pos}${kit.tier}`"
+              :class="{ 'has-peak': tilePeak(kit) }"
+              :aria-label="`${kit.name}: ${kit.retired ? 'retired ' : ''}${kit.pos}${kit.tier}${tilePeak(kit) ? `, peak ${tilePeak(kit)}` : ''}`"
             >
               <img class="mt-kit-icon" :src="kit.iconUrl" alt="" draggable="false" @error="hideBrokenImage" />
               <strong class="mt-tier">
                 <span v-if="kit.retired" class="mt-retired">R</span>{{ kit.pos }}{{ kit.tier }}
               </strong>
+              <span v-if="tilePeak(kit)" class="mt-peak">
+                <svg class="mt-peak-icon" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true">
+                  <path
+                    opacity="0.5"
+                    d="M11.6 0C16 3 20 7.5 20 12.5 20 18 15.5 22 10 22S0 18 0 12.5C0 9.5 1.8 6.8 4.5 5c.4 2 1.3 3.6 2.8 4 2.5-1.4 4.1-5 4.3-9Z"
+                  />
+                  <path
+                    d="M9.6 13.2c.4 1.8 1.6 2.4 2.4 2 1.3.8 2 2 2 3.1 0 2.1-1.8 3.7-4 3.7s-4-1.6-4-3.7c0-2.1 2.2-3.1 3.6-5.1Z"
+                  />
+                </svg>
+                {{ tilePeak(kit) }}
+              </span>
             </span>
             <span v-else class="mt-slot" :aria-label="`${kit.name}: not tested`">
               <img class="mt-kit-icon is-muted" :src="kit.iconUrl" alt="" draggable="false" @error="hideBrokenImage" />
@@ -519,7 +535,26 @@ const hideBrokenImage = (event: Event): void => {
   color: #808080;
 }
 
+/* Пиковый тир: огонёк и тир мельче под текущим; отступы ужаты, чтобы три строки влезли в ту же плитку */
+.is-cistiers .mt-tile.has-peak {
+  gap: 3cqi;
+}
 
+.mt-peak {
+  display: inline-flex;
+  align-items: center;
+  gap: 6cqi;
+  margin-top: -3cqi;
+  font-size: 19cqi;
+  font-weight: 700;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.mt-peak-icon {
+  width: 14cqi;
+  height: 15.4cqi;
+}
 
 @media (hover: hover) {
   .mt-cell:hover .mt-tile {
