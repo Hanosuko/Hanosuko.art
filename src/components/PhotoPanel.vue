@@ -169,6 +169,7 @@ const pad = (value: number): string => String(value).padStart(2, '0')
           <ResponsivePhoto
             class="photo-img"
             :src="entry.photo.src"
+            :style="entry.photo.position ? { objectPosition: entry.photo.position } : undefined"
             alt=""
             @load="onThumbLoad(entry.photo.src, $event)"
             @error="dropPhoto(entry.photo.src)"
@@ -194,6 +195,7 @@ const pad = (value: number): string => String(value).padStart(2, '0')
           <ResponsivePhoto
             class="photo-img"
             :src="entry.photo.src"
+            :style="entry.photo.position ? { objectPosition: entry.photo.position } : undefined"
             alt=""
             @load="onThumbLoad(entry.photo.src, $event)"
             @error="dropPhoto(entry.photo.src)"

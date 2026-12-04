@@ -297,6 +297,12 @@ cwebp -q 80 -m 6 -metadata none -resize 0 1440 photo.jpg -o src/assets/photos/ph
 { src: photoUrl('photo1.webp'), description: 'Первая строка\nВторая строка' },
 ```
 
+Если плитка обрезает фото не там, где нужно, задайте ему `position` — значение CSS `object-position`: например, `'center 75%'` показывает нижнюю часть, `'center top'` — верх. В просмотре на весь экран фото всегда видно целиком:
+
+```ts
+{ src: photoUrl('photo9.webp'), position: 'center 75%' },
+```
+
 Рамка фото сетапа принимает пропорции самого фото, поэтому новое фото сетапа никогда не обрезается.
 
 ## Необязательный бэкенд
