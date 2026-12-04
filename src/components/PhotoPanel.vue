@@ -449,9 +449,9 @@ const pad = (value: number): string => String(value).padStart(2, '0')
 }
 
 /* Пять фото узор на 7 не закрывают — внизу осталась бы дыра. Для них своя раскладка в два ряда:
-   1-е, 3-е и 4-е высокие (под вертикальные фото), 2-е и 5-е маленькие:
-     1 2 3 4
-     1 5 3 4
+   1-е и 3-е высокие (под вертикальные фото), 2-е широкое, 4-е и 5-е маленькие:
+     1 2 2 3
+     1 4 5 3
    На двух колонках (телефон) dense собирает их тоже без дыр */
 .more-grid.is-five .more-cell {
   grid-row: auto;
@@ -459,9 +459,12 @@ const pad = (value: number): string => String(value).padStart(2, '0')
 }
 
 .more-grid.is-five .more-cell:nth-child(1),
-.more-grid.is-five .more-cell:nth-child(3),
-.more-grid.is-five .more-cell:nth-child(4) {
+.more-grid.is-five .more-cell:nth-child(3) {
   grid-row: span 2;
+}
+
+.more-grid.is-five .more-cell:nth-child(2) {
+  grid-column: span 2;
 }
 
 .photo-cell {
