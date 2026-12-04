@@ -180,7 +180,7 @@ const pad = (value: number): string => String(value).padStart(2, '0')
     <div v-if="props.notched" ref="notch" class="photo-notch" aria-hidden="true" />
 
     <div v-if="more.length" class="photo-more">
-      <div class="more-grid">
+      <div class="more-grid" :class="{ 'is-five': more.length === 5 }">
         <button
           v-for="entry in more"
           :key="entry.index"
@@ -446,6 +446,22 @@ const pad = (value: number): string => String(value).padStart(2, '0')
 .more-cell:nth-child(7n + 3),
 .more-cell:nth-child(7n) {
   grid-column: span 2;
+}
+
+/* Пять фото узор на 7 не закрывают — внизу осталась бы дыра. Для них своя раскладка в два ряда:
+   1-е, 3-е и 4-е высокие (под вертикальные фото), 2-е и 5-е маленькие:
+     1 2 3 4
+     1 5 3 4
+   На двух колонках (телефон) dense собирает их тоже без дыр */
+.more-grid.is-five .more-cell {
+  grid-row: auto;
+  grid-column: auto;
+}
+
+.more-grid.is-five .more-cell:nth-child(1),
+.more-grid.is-five .more-cell:nth-child(3),
+.more-grid.is-five .more-cell:nth-child(4) {
+  grid-row: span 2;
 }
 
 .photo-cell {
