@@ -13,8 +13,8 @@ import ProjectShowcase from './ProjectShowcase.vue'
     <ProjectShowcase v-for="project in portfolio.projects" :key="project.id" :project="project" />
 
     <div class="pair">
-      <section class="tile glass-card">
-        <h3>Стек</h3>
+      <section class="tile glass-card" lang="en">
+        <h3>Stack</h3>
         <dl class="rows">
           <div v-for="group in portfolio.skills" :key="group.title" class="row skill">
             <dt>{{ group.title }}</dt>
@@ -23,8 +23,8 @@ import ProjectShowcase from './ProjectShowcase.vue'
         </dl>
       </section>
 
-      <section class="tile glass-card">
-        <h3>Опыт</h3>
+      <section class="tile glass-card" lang="en">
+        <h3>Experience</h3>
         <ul class="rows">
           <li v-for="job in portfolio.experience" :key="job.name" class="row job">
             <a v-if="job.url" :href="job.url" target="_blank" rel="noopener noreferrer">
@@ -38,18 +38,6 @@ import ProjectShowcase from './ProjectShowcase.vue'
         </ul>
       </section>
     </div>
-
-    <section class="tile glass-card">
-      <h3>Открытый код</h3>
-      <ul class="repos">
-        <li v-for="repo in portfolio.openSource" :key="repo.name">
-          <a :href="repo.url" target="_blank" rel="noopener noreferrer">
-            {{ repo.name }}<ArrowUpRight :size="14" aria-hidden="true" />
-          </a>
-          <span class="muted">{{ repo.text }}</span>
-        </li>
-      </ul>
-    </section>
   </section>
 </template>
 
@@ -139,30 +127,17 @@ dd {
 }
 
 .job a,
-.job .name,
-.repos a {
+.job .name {
   justify-self: start;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 
-.job svg,
-.repos svg {
+.job svg {
   display: inline;
   /* Ширина в строке — ноль: стрелка не уезжает одна на новую строку, а встаёт в зазор колонок */
   margin: 0 calc(-14px - 0.35rem) 0 0.35rem;
   color: var(--color-text-muted);
-}
-
-.repos {
-  display: grid;
-  gap: 1rem 1.5rem;
-}
-
-.repos li {
-  display: grid;
-  align-content: start;
-  gap: 0.25rem;
 }
 
 a:focus-visible {
@@ -171,10 +146,8 @@ a:focus-visible {
   border-radius: 0.25rem;
 }
 
-
 @media (hover: hover) {
-  .job a:hover,
-  .repos a:hover {
+  .job a:hover {
     text-decoration: underline;
     text-underline-offset: 0.25rem;
   }
@@ -188,10 +161,6 @@ a:focus-visible {
   /* Строк в стеке и опыте поровну: линии соседних плиток совпадают */
   .rows {
     grid-auto-rows: 1fr;
-  }
-
-  .repos {
-    grid-template-columns: repeat(3, auto);
   }
 }
 

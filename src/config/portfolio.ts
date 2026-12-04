@@ -110,30 +110,24 @@ export const portfolio = {
   ] satisfies Project[] as Project[],
 
   skills: [
-    { title: 'Веб и бэкенд', items: ['TypeScript', 'Vue', 'Python', 'Node.js', 'Fastify', 'Prisma'] },
-    { title: 'Базы данных', items: ['PostgreSQL', 'MySQL', 'MariaDB', 'SQLite', 'Redis'] },
-    { title: 'Серверы и сеть', items: ['Docker', 'Dokploy', 'nginx', 'systemd', 'Velocity', 'Paper'] },
-    { title: 'Плагины и боты', items: ['Java', 'discord.js', 'grammY'] },
-    { title: 'UI/UX и графика', items: ['Figma', 'Adobe Photoshop'] },
+    { title: 'Web & backend', items: ['TypeScript', 'Vue', 'Python', 'Node.js', 'Fastify', 'Prisma'] },
+    { title: 'Databases', items: ['PostgreSQL', 'MySQL', 'MariaDB', 'SQLite', 'Redis'] },
+    { title: 'Servers & networking', items: ['Docker', 'Dokploy', 'nginx', 'systemd', 'Velocity', 'Paper'] },
+    { title: 'Plugins & bots', items: ['Java', 'discord.js', 'grammY'] },
+    { title: 'UI/UX & graphics', items: ['Figma', 'Adobe Photoshop'] },
     { title: '3D', items: ['Blender', 'Blockbench'] },
-    { title: 'Видео', items: ['After Effects', 'Sony Vegas', 'CapCut'] },
+    { title: 'Video', items: ['After Effects', 'Sony Vegas', 'CapCut'] },
   ],
 
   // 👇 ОПЫТ. about — что это за место; нет period, role или url — их просто не видно
   experience: [
-    { name: 'CISPractice', about: 'Minecraft PvP-сервер', role: 'Owner', url: 'https://www.cisprac.xyz' },
-    { name: 'CISTiers', about: 'Тирлист Minecraft PvP', role: 'Network Admin, UI/UX Designer', period: '2024–2026', url: 'https://cistiers.com' },
+    { name: 'CISPractice', about: 'Minecraft PvP server', role: 'Owner', url: 'https://www.cisprac.xyz' },
+    { name: 'CISTiers', about: 'Minecraft PvP tier list', role: 'Network Admin, UI/UX Designer', period: '2024–2026', url: 'https://cistiers.com' },
     // На triada.gg теперь посторонний сайт, поэтому ссылка — на feelz.gg
-    { name: 'triada.gg (feelz.gg)', about: 'Minecraft PvP-сервер', role: 'Admin / Owner', period: '2024–2025', url: 'https://feelz.gg' },
-    { name: 'SeasonWorld', about: 'Minecraft-сервер', role: 'UI Designer', period: '2025', url: 'https://t.me/SeasonWorld' },
-    { name: 'WellMine.fun', about: 'Minecraft-сервер', role: 'Admin', url: 'https://wellmine.fun' },
-    { name: 'Edité', about: 'Студия контента и дизайна', role: 'Admin', url: 'https://t.me/edite_notes' },
-    { name: 'Прочее', about: 'Фриланс и много небольших проектов' },
+    { name: 'triada.gg (feelz.gg)', about: 'Minecraft PvP server', role: 'Admin / Owner', period: '2024–2025', url: 'https://feelz.gg' },
+    { name: 'SeasonWorld', about: 'Minecraft server', role: 'UI Designer', period: '2025', url: 'https://t.me/SeasonWorld' },
+    { name: 'WellMine.fun', about: 'Minecraft server', role: 'Admin', url: 'https://wellmine.fun' },
+    { name: 'Edité', about: 'Content & design studio', role: 'Admin', url: 'https://t.me/edite_notes' },
+    { name: 'Other', about: 'Freelance and many small projects' },
   ] as Array<{ name: string; about: string; role?: string; period?: string; url?: string }>,
-
-  openSource: [
-    { name: 'Hanosuko.art', text: 'Код этого сайта', url: 'https://github.com/Hanosuko/Hanosuko.art' },
-    { name: 'tick-phase-minecraft', text: 'Как тики Minecraft добавляют задержку: модель и тест к видео', url: 'https://github.com/Hanosuko/tick-phase-minecraft' },
-    { name: 'dedsec-glitch-converter', text: 'Конвертер фото и видео в 1-битный глитч', url: 'https://github.com/Hanosuko/dedsec-glitch-converter' },
-  ],
 }
