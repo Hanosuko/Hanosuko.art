@@ -202,7 +202,6 @@ export interface FeatureFlags {
   tiers: boolean
   setup: boolean
   gallery: boolean
-  moments: boolean
   serverStatus: boolean
 }
 
@@ -215,13 +214,10 @@ export interface GalleryPhoto {
 
 export interface GallerySettings {
   title: string
+  // Коллаж в левой колонке
   photos: GalleryPhoto[]
-}
-
-export interface MomentsSettings {
-  title: string
-  description?: string
-  photos: GalleryPhoto[]
+  // Полоса под сетапом: карточка продолжается вниз и заворачивает под него
+  more: GalleryPhoto[]
 }
 
 export interface SetupSpecItem {
@@ -258,5 +254,4 @@ export interface Profile {
   server: ServerSettings
   setup: SetupSettings
   gallery: GallerySettings
-  moments: MomentsSettings
 }

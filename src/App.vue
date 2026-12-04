@@ -11,7 +11,6 @@ import MusicPlayer from '@/components/MusicPlayer.vue'
 import ViewCounter from '@/components/ViewCounter.vue'
 import SetupPanel from '@/components/SetupPanel.vue'
 import PhotoPanel from '@/components/PhotoPanel.vue'
-import MomentsPanel from '@/components/MomentsPanel.vue'
 import ServerStatus from '@/components/ServerStatus.vue'
 import PortfolioSection from '@/components/portfolio/PortfolioSection.vue'
 import IntroOverlay from '@/components/IntroOverlay.vue'
@@ -25,11 +24,11 @@ useAnimatedTitle(profile.identity.nickname)
   <main class="page">
     <!--
       👇 БЕНТО: два ряда по две группы плиток. Верх: Discord и плеер | тиры, плашки и сервер.
-      Ниже: фото | сетап, под ними во всю ширину — ещё фото. В каждой группе плитки своей высоты, а последняя дотягивается до низа
+      Ниже: фото | сетап, и карточка фото заворачивает под сетап буквой «L». В каждой группе плитки своей высоты, а последняя дотягивается до низа
       соседней группы — поэтому середина (низ плеера и сервера) и низ страницы ровные.
       На телефоне группы разбираются в одну ленту, порядок — классами order-*.
       Новый блок — добавь компонент в нужную группу выше её последней плитки, например:
-      <MyBlock class="order-10" />
+      <MyBlock class="order-9" />
     -->
     <div class="bento">
       <div class="bento-group">
@@ -43,17 +42,20 @@ useAnimatedTitle(profile.identity.nickname)
         <ServerStatus v-if="profile.features.serverStatus" class="order-5" />
       </div>
 
-      <div class="bento-group">
-        <PhotoPanel v-if="profile.features.gallery" class="order-6" />
+      <div class="bento-split">
+        <PhotoPanel
+          v-if="profile.features.gallery"
+          class="order-6"
+          :notched="profile.features.setup"
+        />
+        <SetupPanel
+          v-if="profile.features.setup"
+          class="split-side order-7"
+          :class="{ 'split-alone': !profile.features.gallery }"
+        />
       </div>
 
-      <div class="bento-group">
-        <SetupPanel v-if="profile.features.setup" class="order-7" />
-      </div>
-
-      <MomentsPanel v-if="profile.features.moments" class="bento-wide order-8" />
-
-      <CustomLinks class="bento-wide order-9" />
+      <CustomLinks class="bento-wide order-8" />
     </div>
 
     <PortfolioSection />
@@ -109,6 +111,31 @@ useAnimatedTitle(profile.identity.nickname)
   grid-column: 1 / -1;
 }
 
+/* Фото и сетап: общая сетка на две колонки страницы. Карточка фото занимает обе колонки
+   и оба ряда, а сетап встаёт сверху справа в её вырез. Без container-type: subgrid внутри
+   карточки должен видеть колонки страницы */
+.bento-split {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: auto auto;
+  row-gap: 1rem;
+  min-width: 0;
+}
+
+.bento-split > :deep(.split-side) {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.bento-split > :deep(.split-alone) {
+  grid-column: 1 / -1;
+}
+
 /* Каждая плитка — контейнер: блоки подстраиваются под ширину своей ячейки, а не экрана */
 .bento-group > :deep(*),
 .bento > :deep(.bento-wide) {
@@ -123,7 +150,7 @@ useAnimatedTitle(profile.identity.nickname)
   z-index: 2;
 }
 
-/* Телефон: одна лента — профиль, тиры, плашки, плеер, сервер, фото, сетап, ещё фото */
+/* Телефон: одна лента — профиль, тиры, плашки, плеер, сервер, фото, сетап */
 @media (max-width: 767px) {
   .bento {
     display: flex;
@@ -131,7 +158,8 @@ useAnimatedTitle(profile.identity.nickname)
     gap: 0.75rem;
   }
 
-  .bento-group {
+  .bento-group,
+  .bento-split {
     display: contents;
   }
 
