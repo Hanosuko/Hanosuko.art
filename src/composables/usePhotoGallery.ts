@@ -35,13 +35,14 @@ export const usePhotoGallery = (source: GalleryPhoto[]) => {
     cells[index] = el instanceof HTMLElement ? el : null
   }
 
-  // Где плитка на экране: фото вылетает из неё и возвращается в неё. Размер — по картинке внутри рамки
-  const thumb = (index: number): { rect: DOMRect; radius: number } | null => {
+  // Где плитка на экране: фото вылетает из неё и возвращается в неё. Размер — по картинке внутри рамки.
+  // src — уже скачанная копия из плитки: просмотр показывает её, пока грузится исходник
+  const thumb = (index: number): { rect: DOMRect; radius: number; src: string } | null => {
     const cell = cells[index]
     const img = cell?.querySelector('img')
     if (!cell || !img) return null
     const radius = parseFloat(getComputedStyle(cell).borderTopLeftRadius) - cell.clientLeft
-    return { rect: img.getBoundingClientRect(), radius: Math.max(radius, 0) }
+    return { rect: img.getBoundingClientRect(), radius: Math.max(radius, 0), src: img.complete ? img.currentSrc : '' }
   }
 
   // Фокус возвращается на плитку фото, на котором закрыли, — с клавиатуры можно листать дальше.

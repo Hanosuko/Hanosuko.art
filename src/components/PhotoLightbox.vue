@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { ChevronLeft, ChevronRight, X } from 'lucide-vue-next'
 import type { GalleryPhoto } from '@/types/profile'
+import { photoSources } from '@/utils/photos'
 
 // Просмотр фото поверх страницы. Фото вылетает из своей плитки и растёт до размера экрана,
 // а при закрытии улетает в плитку того фото, на котором закрыли. Описание фото — справа от него,
@@ -12,8 +13,8 @@ const props = defineProps<{
   title: string
   // Пропорции фото (ширина / высота) по адресу — рамка встаёт по ним ещё до отрисовки картинки
   ratios: Record<string, number>
-  // Где на странице плитка фото и какое у неё скругление
-  thumb: (index: number) => { rect: DOMRect; radius: number } | null
+  // Где на странице плитка фото, какое у неё скругление и какая копия фото в ней уже скачана
+  thumb: (index: number) => { rect: DOMRect; radius: number; src: string } | null
 }>()
 
 // Номер открытого фото; null — просмотр закрыт
@@ -31,8 +32,12 @@ const isOpen = computed(() => index.value !== null)
 
 // Последнее показанное фото: пока просмотр закрывается, index уже null, а лететь надо в его плитку
 const shown = ref(0)
+// Копия из плитки — фон рамки, пока грузится исходник: фото вылетает из плитки уже с картинкой
+const placeholder = ref('')
 watch(index, (value) => {
-  if (value !== null) shown.value = value
+  if (value === null) return
+  shown.value = value
+  placeholder.value = props.thumb(value)?.src ?? ''
 })
 
 const photo = computed(() => props.photos[shown.value])
@@ -41,13 +46,26 @@ const description = computed(() => photo.value?.description?.trim() ?? '')
 
 // Пропорции, которые узнали уже здесь, если плитка не успела загрузиться
 const loadedRatios = ref<Record<string, number>>({})
-const ratio = computed(() => props.ratios[src.value] ?? loadedRatios.value[src.value] ?? 4 / 3)
+const ratio = computed(
+  () => props.ratios[src.value] ?? photoSources(src.value)?.ratio ?? loadedRatios.value[src.value] ?? 4 / 3,
+)
+
+// Соседние фото качаются, когда открытое догрузилось, — следующее листается без ожидания
+const preloadNeighbours = (): void => {
+  const count = props.photos.length
+  if (count < 2) return
+  for (const step of [1, -1]) {
+    const next = props.photos[(shown.value + step + count) % count]
+    if (next) new Image().src = next.src
+  }
+}
 
 const onLoad = (event: Event): void => {
   const { naturalWidth, naturalHeight } = event.target as HTMLImageElement
   if (naturalWidth && naturalHeight) {
     loadedRatios.value = { ...loadedRatios.value, [src.value]: naturalWidth / naturalHeight }
   }
+  preloadNeighbours()
 }
 
 const pad = (value: number): string => String(value).padStart(2, '0')
@@ -241,6 +259,7 @@ const onAfterLeave = (): void => {
                 class="lb-img"
                 :src="src"
                 :alt="`${title} ${shown + 1}`"
+                :style="placeholder ? { backgroundImage: `url('${placeholder}')` } : undefined"
                 draggable="false"
                 @load="onLoad"
               />
@@ -322,7 +341,7 @@ const onAfterLeave = (): void => {
   aspect-ratio: var(--ratio);
   object-fit: cover;
   border-radius: 0.9rem;
-  background: var(--color-background);
+  background: var(--color-background) center / cover no-repeat;
   cursor: default;
   user-select: none;
   -webkit-user-select: none;
