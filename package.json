@@ -5,8 +5,11 @@
   "description": "Personal link-in-bio site with Vue, Vite, music, MyTiers, and optional backend API",
   "license": "MIT",
   "scripts": {
+    "predev": "node scripts/photo-sizes.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/photo-sizes.mjs",
     "build": "vue-tsc --noEmit && vite build",
+    "photos": "node scripts/photo-sizes.mjs",
     "preview": "vite preview",
     "type-check": "vue-tsc --noEmit"
   },
