@@ -202,6 +202,7 @@ export interface FeatureFlags {
   tiers: boolean
   setup: boolean
   gallery: boolean
+  moments: boolean
   serverStatus: boolean
 }
 
@@ -214,6 +215,12 @@ export interface GalleryPhoto {
 
 export interface GallerySettings {
   title: string
+  photos: GalleryPhoto[]
+}
+
+export interface MomentsSettings {
+  title: string
+  description?: string
   photos: GalleryPhoto[]
 }
 
@@ -251,4 +258,5 @@ export interface Profile {
   server: ServerSettings
   setup: SetupSettings
   gallery: GallerySettings
+  moments: MomentsSettings
 }

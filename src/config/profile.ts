@@ -168,6 +168,7 @@ export const profile: Profile = {
     tiers: true,
     setup: true,
     gallery: true,
+    moments: true,
     serverStatus: true,
   },
 
@@ -294,6 +295,25 @@ export const profile: Profile = {
       { src: photoUrl('photo3.webp'), description: 'в астрахани я на рыбалке ночное фото' },
       { src: photoUrl('photo4.webp'), description: 'с дургом из майна встретился он про' },
       { src: photoUrl('photo5.webp'), description: 'вкусное мясо пожарил' },
+      { src: photoUrl('photo6.webp'), description: 'с любовью всей жизни едем на свадьбу мамы ^^' },
+    ],
+  },
+
+  // 👇 ЕЩЁ ФОТО: широкий блок под рядом «me :] / сетап». Бенто повторяет узор на каждые 7 фото —
+  // 1-е маленькое, 2-е высокое, 3-е широкое, 4-е высокое, 5-е маленькое, 6-е высокое, 7-е широкое, —
+  // так что 7, 14, 21 фото закрывают ряды ровно. Под высокие места лучше вертикальные фото,
+  // под широкие — горизонтальные. Сейчас тут заглушки из галереи выше — замени на свои.
+  // Фото открываются в том же просмотре; description — подпись при наведении и в просмотре
+  moments: {
+    title: 'more of me',
+    description: 'Random moments, people and places.',
+    photos: [
+      { src: photoUrl('photo3.webp'), description: 'в астрахани я на рыбалке ночное фото' },
+      { src: photoUrl('photo4.webp'), description: 'с дургом из майна встретился он про' },
+      { src: photoUrl('photo1.webp'), description: 'лучшего друга с др поздравлял' },
+      { src: photoUrl('photo2.webp'), description: 'подстригся и оч крутые волосы' },
+      { src: photoUrl('photo5.webp'), description: 'вкусное мясо пожарил' },
+      { src: photoUrl('photo3.webp'), description: 'в астрахани я на рыбалке ночное фото' },
       { src: photoUrl('photo6.webp'), description: 'с любовью всей жизни едем на свадьбу мамы ^^' },
     ],
   },
