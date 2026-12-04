@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { profile } from '@/config/profile'
 import { usePhotoGallery } from '@/composables/usePhotoGallery'
 import PhotoLightbox from '@/components/PhotoLightbox.vue'
+import ResponsivePhoto from '@/components/ResponsivePhoto.vue'
 
 // notched — справа сверху в карточке вырез под сетап: карточка идёт вниз по левой колонке
 // и под сетапом заворачивает вправо, получается буква «L» со скруглённым внутренним углом
@@ -165,12 +166,10 @@ const pad = (value: number): string => String(value).padStart(2, '0')
           :aria-label="`Open photo ${entry.index + 1} of ${photos.length}`"
           @click="viewing = entry.index"
         >
-          <img
+          <ResponsivePhoto
             class="photo-img"
             :src="entry.photo.src"
             alt=""
-            loading="lazy"
-            decoding="async"
             @load="onThumbLoad(entry.photo.src, $event)"
             @error="dropPhoto(entry.photo.src)"
           />
@@ -192,12 +191,10 @@ const pad = (value: number): string => String(value).padStart(2, '0')
           :aria-label="`Open photo ${entry.index + 1} of ${photos.length}`"
           @click="viewing = entry.index"
         >
-          <img
+          <ResponsivePhoto
             class="photo-img"
             :src="entry.photo.src"
             alt=""
-            loading="lazy"
-            decoding="async"
             @load="onThumbLoad(entry.photo.src, $event)"
             @error="dropPhoto(entry.photo.src)"
           />

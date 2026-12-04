@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { profile } from '@/config/profile'
+import { photoSources } from '@/utils/photos'
+import ResponsivePhoto from '@/components/ResponsivePhoto.vue'
 
 const setup = profile.setup
 
-// Рамка берёт пропорции самого фото, поэтому его не обрезает; до загрузки — 4:3, как у нынешнего фото
-const photoRatio = ref('4 / 3')
+// Рамка берёт пропорции самого фото, поэтому его не обрезает. Если у фото есть уменьшенные копии,
+// пропорции известны сразу; иначе до загрузки — 4:3, как у нынешнего фото
+const photoRatio = ref(String(photoSources(setup.photoUrl)?.ratio ?? 4 / 3))
 
 const onPhotoLoad = (event: Event): void => {
   const { naturalWidth, naturalHeight } = event.target as HTMLImageElement
@@ -21,12 +24,10 @@ const onPhotoLoad = (event: Event): void => {
     </header>
 
     <figure class="setup-photo-wrap" :style="{ aspectRatio: photoRatio }">
-      <img
+      <ResponsivePhoto
         class="setup-photo"
         :src="setup.photoUrl"
         :alt="setup.title"
-        loading="lazy"
-        decoding="async"
         @load="onPhotoLoad"
       />
     </figure>

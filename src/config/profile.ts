@@ -1,5 +1,6 @@
 import type { Profile } from '@/types/profile'
 import { identity } from './identity'
+import { photoUrl } from '@/utils/photos'
 import mytiersLogo from '@/assets/tiers/mytiers-logo.svg'
 // Картинки импортируются из src/assets/: сборка даёт им хеш в имени, и браузер кеширует их на год
 import bannerStatic from '@/assets/discord/banner.png'
@@ -32,14 +33,6 @@ import letsPlayIntroPng from '@/assets/effects/lets-play/intro.png'
 import letsPlayLoopPng from '@/assets/effects/lets-play/loop.png'
 import letsPlayStatic from '@/assets/effects/lets-play/static.png'
 
-const photoAssets = import.meta.glob('/src/assets/photos/*.{avif,gif,jpeg,jpg,png,webp}', {
-  eager: true,
-  import: 'default',
-  query: '?url',
-}) as Record<string, string>
-
-const photoUrl = (filename: string): string =>
-  photoAssets[`/src/assets/photos/${filename}`] ?? `/photos/${filename}`
 
 export const profile: Profile = {
   // 👇 НИК, АВАТАР, «ОБО МНЕ» И АДРЕС САЙТА — в src/config/identity.ts
