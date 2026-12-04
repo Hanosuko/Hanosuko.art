@@ -3,7 +3,7 @@
 // Экраны переключаются вкладками, стрелками, клавишами ← → и свайпом; внутри кадра страница
 // прокручивается, и второй кадр едет следом — на ту же долю страницы.
 import { computed, nextTick, ref, watch } from 'vue'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight } from 'lucide-vue-next'
 import type { Project } from '@/config/portfolio'
 
 const props = defineProps<{ project: Project }>()
@@ -94,7 +94,11 @@ const onTouchEnd = (event: TouchEvent): void => {
       </div>
       <div class="links">
         <a v-for="link in project.links" :key="link.url" :href="link.url" target="_blank" rel="noopener noreferrer">
-          {{ link.label }} <ArrowUpRight :size="14" aria-hidden="true" />
+          {{ link.label }}
+          <!-- Пиксельная ↗ в сетке 6×6: квадратные «пиксели» под Monocraft, без скруглений Lucide -->
+          <svg class="pixel-arrow" viewBox="0 0 6 6" width="12" height="12" aria-hidden="true">
+            <path d="M2 0h4v2h-1v-1h-3zM5 2h1v2h-1zM4 1h1v1h-1zM3 2h1v1h-1zM2 3h1v1h-1zM1 4h1v1h-1zM0 5h1v1h-1z" />
+          </svg>
         </a>
       </div>
     </header>
@@ -251,13 +255,21 @@ p {
 .links a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
+  /* «д» без хвоста ниже строки — иначе в короткой подписи «Код» буква кажется съехавшей */
+  font-family: 'Monocraft Flat De', 'Monocraft', 'Courier New', monospace;
   min-height: 2.75rem;
   padding: 0 1rem;
   border-radius: 0.85rem;
   background: rgba(255, 255, 255, 0.07);
   font-size: 0.8rem;
   transition: background-color 0.2s ease;
+}
+
+.pixel-arrow {
+  flex: none;
+  fill: currentColor;
+  shape-rendering: crispEdges;
 }
 
 /* Кадры 16:9 и 390:844 (экран телефона). Колонки в той же пропорции, поэтому кадры всегда одной высоты:
