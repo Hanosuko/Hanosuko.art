@@ -181,7 +181,7 @@ const pad = (value: number): string => String(value).padStart(2, '0')
     <div v-if="props.notched" ref="notch" class="photo-notch" aria-hidden="true" />
 
     <div v-if="more.length" class="photo-more">
-      <div class="more-grid" :class="{ 'is-five': more.length === 5 }">
+      <div class="more-grid" :class="{ 'is-four': more.length === 4 }">
         <button
           v-for="entry in more"
           :key="entry.index"
@@ -450,23 +450,49 @@ const pad = (value: number): string => String(value).padStart(2, '0')
   grid-column: span 2;
 }
 
-/* Пять фото узор на 7 не закрывают — внизу осталась бы дыра. Для них своя раскладка в два ряда:
-   1-е и 3-е высокие (под вертикальные фото), 2-е широкое, 4-е и 5-е маленькие:
-     1 2 2 3
-     1 4 5 3
-   На двух колонках (телефон) dense собирает их тоже без дыр */
-.more-grid.is-five .more-cell {
-  grid-row: auto;
-  grid-column: auto;
+/* Четыре фото узор на 7 не закрывают — внизу осталась бы дыра. Для них своя раскладка в два ряда:
+   1-е вертикальное, 2-е широкое на оба ряда, 3-е и 4-е — квадраты друг под другом:
+     1 2 3
+     1 2 4
+   Колонки 3 : 7 : 2, а высота ряда равна ширине правой колонки (через ширину полосы, cqi):
+   справа ровно квадраты, слева рамка 3:4, в середине около 7:4 — фото почти не обрезаются.
+   На телефоне широкое уходит вниз на всю ширину:
+     1 3
+     1 4
+     2 2 */
+.more-grid.is-four {
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: repeat(2, calc((100cqi - 0.5rem) * 0.4)) calc(100cqi * 0.56);
+  grid-template-areas:
+    'a c'
+    'a d'
+    'b b';
 }
 
-.more-grid.is-five .more-cell:nth-child(1),
-.more-grid.is-five .more-cell:nth-child(3) {
-  grid-row: span 2;
+@container (min-width: 36rem) {
+  .more-grid.is-four {
+    grid-template-columns: 3fr 7fr 2fr;
+    grid-template-rows: repeat(2, calc((100cqi - 1rem) / 6));
+    grid-template-areas:
+      'a b c'
+      'a b d';
+  }
 }
 
-.more-grid.is-five .more-cell:nth-child(2) {
-  grid-column: span 2;
+.more-grid.is-four .more-cell:nth-child(1) {
+  grid-area: a;
+}
+
+.more-grid.is-four .more-cell:nth-child(2) {
+  grid-area: b;
+}
+
+.more-grid.is-four .more-cell:nth-child(3) {
+  grid-area: c;
+}
+
+.more-grid.is-four .more-cell:nth-child(4) {
+  grid-area: d;
 }
 
 .photo-cell {
