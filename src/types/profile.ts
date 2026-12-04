@@ -45,7 +45,6 @@ export interface BackgroundSettings {
 export interface AudioSettings {
   volume: number
   shuffle: boolean
-  autoplay: boolean
 }
 
 export interface MyTiersSettings {

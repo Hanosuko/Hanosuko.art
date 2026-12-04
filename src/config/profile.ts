@@ -173,10 +173,10 @@ export const profile: Profile = {
 
   // 👇 АУДИО-ПЛЕЕР: треки берутся автоматически из public/music/.
   // Просто положи туда песню — они появятся в плеере. Здесь только настройки поведения.
+  // Включать ли музыку сразу, посетитель решает сам на заставке: кнопки «with music» и «no music».
   audio: {
     volume: 0.4,
     shuffle: false,
-    autoplay: true,
   },
 
   // 👇 БЛОК MYTIERS: тиры, ранг и скин из https://mytiers.ru/api — через кеш нашего бэкенда (/api/mytiers),

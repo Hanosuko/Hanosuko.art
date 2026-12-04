@@ -6,11 +6,13 @@ import { AudioLines, Music, Pause, Play, Volume2, VolumeX } from 'lucide'
 import { MorphIcon } from 'morphicons/vue'
 import { profile } from '@/config/profile'
 import { usePlaylist } from '@/composables/usePlaylist'
+import { useIntro } from '@/composables/useIntro'
 
 // 👇 Треки берутся из public/music/. Настройки плеера — в src/config/profile.ts → audio
 const settings = profile.audio
 
 const { tracks, load, error: manifestError } = usePlaylist('/music/manifest.json')
+const { entered, withMusic } = useIntro()
 
 const audioElement = ref<HTMLAudioElement | null>(null)
 const currentIndex = ref(0)
@@ -25,6 +27,8 @@ const volumeLevel = ref(settings.volume)
 const volumeOpen = ref(false)
 let autoplayUnlock: (() => void) | null = null
 let shouldPlayOnSwitch = false
+// На заставке выбрали «с музыкой», а треки ещё грузятся — включим, как только загрузятся
+let pendingStart = false
 
 const currentTrack = computed(() => tracks.value[currentIndex.value] ?? null)
 const hasTracks = computed(() => tracks.value.length > 0)
@@ -213,6 +217,17 @@ const removeUnlock = (): void => {
   autoplayUnlock = null
 }
 
+// Выбор на заставке. flush: 'sync' — play() вызывается ещё внутри клика по кнопке,
+// иначе браузер (особенно Safari) не считает это действием посетителя и не даёт звук
+watch(entered, (isEntered) => {
+  if (!isEntered || !withMusic.value) return
+  if (audioElement.value && hasTracks.value) {
+    void playCurrent()
+    return
+  }
+  pendingStart = true
+}, { flush: 'sync' })
+
 onMounted(async () => {
   await load()
   if (!tracks.value.length) return
@@ -220,17 +235,18 @@ onMounted(async () => {
   const element = audioElement.value
   if (!element) return
   element.volume = volumeLevel.value
-  if (!settings.autoplay) return
+  if (!pendingStart) return
+  pendingStart = false
 
   try {
     await element.play()
     return
   } catch {
-    // Браузер не даёт включить звук до действия посетителя — ждём клика по заставке
+    // Клик по заставке уже «остыл», пока грузились треки, — браузер звук не дал
   }
 
   // Именно click: касание (touchstart, pointerdown) разрешением на звук не считается.
-  // Не вышло — пробуем на следующем действии; как только заиграет, onPlay снимет слушатели
+  // Пробуем на следующем действии; как только заиграет, onPlay снимет слушатели
   const unlock = (): void => void playCurrent()
   autoplayUnlock = unlock
   window.addEventListener('click', unlock)
