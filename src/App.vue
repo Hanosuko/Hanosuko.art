@@ -12,6 +12,7 @@ import ViewCounter from '@/components/ViewCounter.vue'
 import SetupPanel from '@/components/SetupPanel.vue'
 import PhotoPanel from '@/components/PhotoPanel.vue'
 import ServerStatus from '@/components/ServerStatus.vue'
+import VideosPanel from '@/components/VideosPanel.vue'
 import PortfolioSection from '@/components/portfolio/PortfolioSection.vue'
 import IntroOverlay from '@/components/IntroOverlay.vue'
 
@@ -28,7 +29,7 @@ useAnimatedTitle(profile.identity.nickname)
       соседней группы — поэтому середина (низ плеера и сервера) и низ страницы ровные.
       На телефоне группы разбираются в одну ленту, порядок — классами order-*.
       Новый блок — добавь компонент в нужную группу выше её последней плитки, например:
-      <MyBlock class="order-9" />
+      <MyBlock class="order-10" />
     -->
     <div class="bento">
       <div class="bento-group">
@@ -55,7 +56,9 @@ useAnimatedTitle(profile.identity.nickname)
         />
       </div>
 
-      <CustomLinks class="bento-wide order-8" />
+      <VideosPanel v-if="profile.features.videos" class="bento-wide order-8" />
+
+      <CustomLinks class="bento-wide order-9" />
     </div>
 
     <PortfolioSection />
@@ -150,7 +153,7 @@ useAnimatedTitle(profile.identity.nickname)
   z-index: 2;
 }
 
-/* Телефон: одна лента — профиль, тиры, плашки, плеер, сервер, фото, сетап */
+/* Телефон: одна лента — профиль, тиры, плашки, плеер, сервер, фото, сетап, видео */
 @media (max-width: 767px) {
   .bento {
     display: flex;

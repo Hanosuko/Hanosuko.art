@@ -32,6 +32,9 @@ import letsPlayLoop from '@/assets/effects/lets-play/loop.avif'
 import letsPlayIntroPng from '@/assets/effects/lets-play/intro.png'
 import letsPlayLoopPng from '@/assets/effects/lets-play/loop.png'
 import letsPlayStatic from '@/assets/effects/lets-play/static.png'
+import videoHiddenPing from '@/assets/videos/9NwSDtUSyoE.webp'
+import videoGladiator from '@/assets/videos/Jm5SNjsbtM8.webp'
+import videoTierMontage from '@/assets/videos/HUI7aU87Nk8.webp'
 
 
 export const profile: Profile = {
@@ -162,6 +165,7 @@ export const profile: Profile = {
     setup: true,
     gallery: true,
     serverStatus: true,
+    videos: true,
   },
 
   // 👇 АУДИО-ПЛЕЕР: треки берутся автоматически из public/music/.
@@ -301,6 +305,17 @@ export const profile: Profile = {
       { src: photoUrl('photo9.webp') },
       { src: photoUrl('photo8.webp') },
       { src: photoUrl('photo11.webp') },
+    ],
+  },
+
+  // 👇 ВИДЕО С YOUTUBE: первое — большое, остальные рядом. Превью лежат в src/assets/videos/
+  // (так они грузятся и без VPN), плеер YouTube подгружается только по клику
+  videos: {
+    title: 'My Videos',
+    items: [
+      { id: '9NwSDtUSyoE', title: 'Скрытый пинг в PvP о котором ты не знал...', thumbnail: videoHiddenPing },
+      { id: 'Jm5SNjsbtM8', title: 'gladiator', thumbnail: videoGladiator },
+      { id: 'HUI7aU87Nk8', title: '[TIER 2] 1 Year in CIS Tierlist PvP Montage', thumbnail: videoTierMontage },
     ],
   },
 }

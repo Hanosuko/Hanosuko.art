@@ -202,6 +202,7 @@ export interface FeatureFlags {
   setup: boolean
   gallery: boolean
   serverStatus: boolean
+  videos: boolean
 }
 
 export interface GalleryPhoto {
@@ -220,6 +221,20 @@ export interface GallerySettings {
   photos: GalleryPhoto[]
   // Полоса под сетапом: карточка продолжается вниз и заворачивает под него
   more: GalleryPhoto[]
+}
+
+export interface Video {
+  // ID ролика — часть ссылки после youtu.be/
+  id: string
+  title: string
+  // Превью из src/assets/videos/
+  thumbnail: string
+}
+
+export interface VideosSettings {
+  title: string
+  // Первое видео — большое
+  items: Video[]
 }
 
 export interface SetupSpecItem {
@@ -256,4 +271,5 @@ export interface Profile {
   server: ServerSettings
   setup: SetupSettings
   gallery: GallerySettings
+  videos: VideosSettings
 }
